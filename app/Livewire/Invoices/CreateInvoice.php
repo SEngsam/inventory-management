@@ -53,6 +53,8 @@ class CreateInvoice extends Component
 
     public function createInvoice()
     {
+        $this->authorize('create', Invoice::class);
+
         $this->validate();
 
         $customer = Customer::findOrFail($this->selectedCustomer);

@@ -44,7 +44,7 @@ beforeEach(function () {
     ], [['product_id' => $product->id, 'quantity' => 1, 'unit_price' => 5]]);
 
     $this->user = User::factory()->create();
-    $this->user->givePermissionTo('sales.index');
+    $this->user->givePermissionTo(['sales.index', 'sales.delete']);
     $this->actingAs($this->user);
 
     $this->snapshot = snapshotOf($this->get(route('sales.index'))->assertOk(), 'sales.sale-list');

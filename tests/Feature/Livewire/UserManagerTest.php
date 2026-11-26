@@ -7,6 +7,7 @@ use Livewire\Livewire;
 use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
+    actingAsAdmin();
     Role::findOrCreate('admin');
     Role::findOrCreate('cashier');
 });

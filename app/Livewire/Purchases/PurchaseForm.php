@@ -68,6 +68,8 @@ class PurchaseForm extends Component
 
     public function save(PurchaseService $purchases)
     {
+        $this->authorize(...$this->purchaseId ? ['update', Purchase::findOrFail($this->purchaseId)] : ['create', Purchase::class]);
+
         $this->validate([
             'supplier_id' => 'required|exists:suppliers,id',
             'purchase_date' => 'required|date',

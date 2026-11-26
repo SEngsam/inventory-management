@@ -7,6 +7,10 @@ use App\Models\Sale;
 use App\Services\SaleService;
 use Livewire\Livewire;
 
+beforeEach(function () {
+    actingAsAdmin();
+});
+
 it('renders with an empty database', function () {
     Livewire::test(DashboardPanel::class)->assertOk();
 });

@@ -94,8 +94,8 @@ class UserManager extends Component
 
     public function edit($id): void
     {
-
         $user = User::findOrFail($id);
+        $this->authorize('update', $user);
 
         $this->user_id = $user->id;
         $this->name = $user->name;
@@ -109,6 +109,7 @@ class UserManager extends Component
 
     public function save(): void
     {
+        $this->authorize(...$this->user_id ? ['update', User::findOrFail($this->user_id)] : ['create', User::class]);
 
         $this->validate();
 
@@ -135,7 +136,9 @@ class UserManager extends Component
     {
 
         if (! empty($this->selectedUsers)) {
-            User::whereIn('id', $this->selectedUsers)->delete();
+            $users = User::whereIn('id', $this->selectedUsers)->get();
+            $users->each(fn (User $user) => $this->authorize('delete', $user));
+            User::whereKey($users->modelKeys())->delete();
 
             $this->selectedUsers = [];
             $this->selectAll = false;
@@ -150,6 +153,7 @@ class UserManager extends Component
 
         $user = User::find($id);
         if ($user) {
+            $this->authorize('delete', $user);
             $user->delete();
             session()->flash('message', __('messages.user.deleted'));
         }

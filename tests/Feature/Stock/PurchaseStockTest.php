@@ -26,6 +26,7 @@ function purchaseLine(Product $product, int $quantity): array
 }
 
 beforeEach(function () {
+    actingAsAdmin();
     $this->purchases = app(PurchaseService::class);
 });
 

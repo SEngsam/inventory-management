@@ -53,7 +53,9 @@ class CustomerList extends Component
     {
 
         if (! empty($this->selectedCustomers)) {
-            Customer::whereIn('id', $this->selectedCustomers)->delete();
+            $customers = Customer::whereIn('id', $this->selectedCustomers)->get();
+            $customers->each(fn (Customer $customer) => $this->authorize('delete', $customer));
+            Customer::whereKey($customers->modelKeys())->delete();
 
             session()->flash('message', __('messages.customer.bulk_deleted'));
             $this->selectedCustomers = [];
@@ -67,6 +69,7 @@ class CustomerList extends Component
 
         $customer = Customer::find($customerId);
         if ($customer) {
+            $this->authorize('delete', $customer);
             $customer->delete();
             session()->flash('message', __('messages.customer.deleted'));
         }

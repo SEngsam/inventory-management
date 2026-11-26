@@ -39,8 +39,9 @@ class InvoiceList extends Component
         if (count($this->selectedInvoices) > 0) {
             try {
                 DB::transaction(function () use ($invoices) {
-                    Invoice::whereIn('id', $this->selectedInvoices)->get()
-                        ->each(fn (Invoice $invoice) => $invoices->delete($invoice));
+                    $selected = Invoice::whereIn('id', $this->selectedInvoices)->get();
+                    $selected->each(fn (Invoice $invoice) => $this->authorize('delete', $invoice));
+                    $selected->each(fn (Invoice $invoice) => $invoices->delete($invoice));
                 });
             } catch (ValidationException $e) {
                 session()->flash('error', collect($e->errors())->flatten()->first());

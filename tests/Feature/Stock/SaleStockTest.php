@@ -36,6 +36,7 @@ function returnOne(Sale $sale, Product $product): void
 }
 
 beforeEach(function () {
+    actingAsAdmin();
     $this->sales = app(SaleService::class);
 });
 

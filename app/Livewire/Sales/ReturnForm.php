@@ -2,15 +2,14 @@
 
 namespace App\Livewire\Sales;
 
-use App\Livewire\BaseComponent;
 use App\Models\Sale;
+use App\Models\SaleReturn;
 use App\Services\SaleReturnService;
 use Illuminate\Support\Str;
+use Livewire\Component;
 
-class ReturnForm extends BaseComponent
+class ReturnForm extends Component
 {
-    protected string $module = 'sale-returns';
-
     public $sales;
 
     public $sale_id;
@@ -28,7 +27,7 @@ class ReturnForm extends BaseComponent
 
     public function mount()
     {
-        $this->authorizeAction('create');
+        $this->authorize('create', SaleReturn::class);
 
         $this->sales = Sale::with('customer')
             ->where('status', Sale::STATUS_COMPLETED)
@@ -41,7 +40,7 @@ class ReturnForm extends BaseComponent
 
     public function updatedSaleId($saleId, SaleReturnService $returns)
     {
-        $this->authorizeAction('create');
+        $this->authorize('create', SaleReturn::class);
         $this->items = [];
 
         $sale = Sale::with('items.product')->find($saleId);
@@ -68,7 +67,7 @@ class ReturnForm extends BaseComponent
 
     public function save(SaleReturnService $returns)
     {
-        $this->authorizeAction('create');
+        $this->authorize('create', SaleReturn::class);
 
         $this->validate([
             'sale_id' => 'required|exists:sales,id',

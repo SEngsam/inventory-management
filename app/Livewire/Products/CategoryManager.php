@@ -31,6 +31,7 @@ class CategoryManager extends Component
 
     public function save()
     {
+        $this->authorize(...$this->category_id ? ['update', Category::findOrFail($this->category_id)] : ['create', Category::class]);
 
         $isUpdating = (bool) $this->category_id;
 
@@ -61,9 +62,10 @@ class CategoryManager extends Component
 
     public function deleteSelected()
     {
-
         if (count($this->selectedCategories) > 0) {
-            Category::whereIn('id', $this->selectedCategories)->delete();
+            $categories = Category::whereIn('id', $this->selectedCategories)->get();
+            $categories->each(fn (Category $category) => $this->authorize('delete', $category));
+            Category::whereKey($categories->modelKeys())->delete();
             $this->selectedCategories = [];
             $this->loadCategories();
             session()->flash('message', __('messages.category.bulk_deleted'));
@@ -72,8 +74,8 @@ class CategoryManager extends Component
 
     public function edit($id)
     {
-
         $category = Category::findOrFail($id);
+        $this->authorize('update', $category);
 
         $this->category_id = $category->id;
         $this->name = $category->name;

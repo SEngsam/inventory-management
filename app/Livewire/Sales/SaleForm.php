@@ -89,6 +89,8 @@ class SaleForm extends Component
 
     public function save()
     {
+        $this->authorize(...$this->saleId ? ['update', Sale::findOrFail($this->saleId)] : ['create', Sale::class]);
+
         $this->validate([
             'reference_no' => 'required|string|unique:sales,reference_no'.($this->saleId ? ','.$this->saleId : ''),
             'sale_date' => 'required|date',

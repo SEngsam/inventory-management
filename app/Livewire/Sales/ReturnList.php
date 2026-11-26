@@ -42,7 +42,9 @@ class ReturnList extends Component
     public function confirmDelete(SaleReturnService $returns, $id)
     {
         try {
-            $returns->delete(SaleReturn::findOrFail($id));
+            $return = SaleReturn::findOrFail($id);
+            $this->authorize('delete', $return);
+            $returns->delete($return);
         } catch (ValidationException $e) {
             session()->flash('error', collect($e->errors())->flatten()->first());
 

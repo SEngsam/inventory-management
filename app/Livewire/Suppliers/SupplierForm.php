@@ -40,6 +40,7 @@ class SupplierForm extends Component
 
     public function save()
     {
+        $this->authorize(...$this->supplierId ? ['update', Supplier::findOrFail($this->supplierId)] : ['create', Supplier::class]);
 
         $this->validate([
             'name' => 'required|string|max:255',

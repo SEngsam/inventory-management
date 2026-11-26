@@ -5,6 +5,10 @@ use App\Livewire\Suppliers\SupplierList;
 use App\Models\Supplier;
 use Livewire\Livewire;
 
+beforeEach(function () {
+    actingAsAdmin();
+});
+
 it('creates a supplier', function () {
     Livewire::test(SupplierForm::class)
         ->set('name', 'Acme Trading')

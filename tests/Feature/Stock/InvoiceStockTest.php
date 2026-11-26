@@ -23,6 +23,10 @@ function issueInvoice(Product $product, int $quantity): Invoice
     ]]);
 }
 
+beforeEach(function () {
+    actingAsAdmin();
+});
+
 it('deducts stock when an invoice is issued', function () {
     $product = Product::factory()->withStock(10)->create();
 

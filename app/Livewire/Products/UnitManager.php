@@ -37,6 +37,7 @@ class UnitManager extends Component
 
     public function save()
     {
+        $this->authorize(...$this->unit_id ? ['update', Unit::findOrFail($this->unit_id)] : ['create', Unit::class]);
 
         $isUpdating = (bool) $this->unit_id;
 
@@ -81,9 +82,10 @@ class UnitManager extends Component
 
     public function deleteSelected()
     {
-
         if (count($this->selectedUnits) > 0) {
-            Unit::whereIn('id', $this->selectedUnits)->delete();
+            $units = Unit::whereIn('id', $this->selectedUnits)->get();
+            $units->each(fn (Unit $unit) => $this->authorize('delete', $unit));
+            Unit::whereKey($units->modelKeys())->delete();
 
             $this->selectedUnits = [];
             $this->loadUnits();
@@ -94,8 +96,8 @@ class UnitManager extends Component
 
     public function edit($id)
     {
-
         $unit = Unit::findOrFail($id);
+        $this->authorize('update', $unit);
 
         $this->unit_id = $unit->id;
         $this->name = $unit->name;
