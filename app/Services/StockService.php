@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\StockMovementType;
+use App\Events\StockFellBelowThreshold;
 use App\Exceptions\InsufficientStockException;
 use App\Models\Product;
 use App\Models\StockMovement;
@@ -91,8 +92,16 @@ class StockService
 
             foreach ($changes as $productId => $quantity) {
                 $product = $products[$productId];
+                $previous = $product->stock_quantity;
                 $product->stock_quantity += $quantity;
                 $product->save();
+
+                // Only the crossing triggers an alert, so a product that is already
+                // low does not send a new one with every sale. The event waits for
+                // the outer transaction to commit.
+                if ($previous > $product->threshold_stock && $product->stock_quantity <= $product->threshold_stock) {
+                    StockFellBelowThreshold::dispatch($product, $previous);
+                }
 
                 $movements->push(StockMovement::create([
                     'product_id' => $product->id,

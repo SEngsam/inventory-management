@@ -2,34 +2,27 @@
 
 namespace App\Jobs;
 
-use App\Mail\LowStockMail;
 use App\Models\Product;
+use App\Notifications\LowStockNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Notification;
 
 class LowStockAlert implements ShouldQueue
 {
     use Queueable;
 
-    /**
-     * Create a new job instance.
-     */
-    public function __construct()
+    public function handle(): void
     {
-        //
-    }
+        $products = Product::query()
+            ->whereColumn('stock_quantity', '<=', 'threshold_stock')
+            ->orderBy('name')
+            ->get();
 
-    /**
-     * Execute the job.
-     */
-    public function handle()
-    {
-        $lowStockProducts = Product::where('stock_quantity', '<=', 'threshold_stock')->get();
-
-        foreach ($lowStockProducts as $product) {
-
-            Mail::to('admin@example.com')->send(new LowStockMail($product));
+        if ($products->isEmpty()) {
+            return;
         }
+
+        Notification::send(LowStockNotification::recipients(), new LowStockNotification($products));
     }
 }

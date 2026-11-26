@@ -6,6 +6,13 @@ return [
         'insufficient_detail' => 'Insufficient stock for :product. Available: :available, requested: :requested.',
     ],
 
+    'low_stock' => [
+        'subject' => '{1} Low stock: :count product|[2,*] Low stock: :count products',
+        'intro' => 'These products are at or below their low-stock threshold:',
+        'line' => ':product (:sku): :quantity left, threshold :threshold',
+        'action' => 'Open products',
+    ],
+
     'items' => [
         'required' => 'At least one item is required.',
         'select_product' => 'Please select at least one product.',
