@@ -43,7 +43,7 @@
                                         <td>{{ \Carbon\Carbon::parse($sale->sale_date)->format('Y-m-d') }}</td>
                                         <td>
                                             <span
-                                                class="badge bg-{{ $sale->status === 'completed' ? 'success' : 'warning' }}">
+                                                class="badge bg-{{ match ($sale->status) { 'completed' => 'success', 'cancelled' => 'secondary', default => 'warning' } }}">
                                                 {{ ucfirst($sale->status) }}
                                             </span>
                                         </td>
@@ -53,9 +53,18 @@
                                             <a href="{{ route('sales.show', $sale->id) }}" title="View">
                                                 <i class="mdi mdi-eye text-info fs-18 border rounded p-1 me-1"></i>
                                             </a>
-                                            <a href="{{ route('sales.edit', $sale->id) }}" title="Edit">
-                                                <i class="mdi mdi-pencil text-muted fs-18 border rounded p-1"></i>
-                                            </a>
+                                            @can('update', $sale)
+                                                <a href="{{ route('sales.edit', $sale->id) }}" title="{{ __('Edit') }}">
+                                                    <i class="mdi mdi-pencil text-muted fs-18 border rounded p-1 me-1"></i>
+                                                </a>
+                                            @endcan
+                                            @can('delete', $sale)
+                                                <button type="button" class="btn p-0 border-0" title="{{ __('Delete') }}"
+                                                    wire:click="delete({{ $sale->id }})"
+                                                    wire:confirm="{{ __('Delete this sale? Any stock it took will be returned.') }}">
+                                                    <i class="mdi mdi-delete text-danger fs-18 border rounded p-1"></i>
+                                                </button>
+                                            @endcan
                                         </td>
                                     </tr>
                                 @empty

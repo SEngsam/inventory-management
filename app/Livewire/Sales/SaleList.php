@@ -33,7 +33,8 @@ class SaleList extends Component
     public function render()
     {
         return view('livewire.sales.sale-list', [
-            'sales' => Sale::with('customer', 'items')
+            'sales' => Sale::with('customer')
+                ->withCount('items')
                 ->latest()
                 ->paginate(10),
         ]);
