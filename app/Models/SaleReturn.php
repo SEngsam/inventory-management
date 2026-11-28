@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SaleReturn extends Model
 {
@@ -24,17 +26,26 @@ class SaleReturn extends Model
 
     protected $with = ['items.product', 'customer', 'sale'];
 
-    public function items()
+    /**
+     * @return HasMany<SaleReturnItem, $this>
+     */
+    public function items(): HasMany
     {
         return $this->hasMany(SaleReturnItem::class);
     }
 
-    public function customer()
+    /**
+     * @return BelongsTo<Customer, $this>
+     */
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function sale()
+    /**
+     * @return BelongsTo<Sale, $this>
+     */
+    public function sale(): BelongsTo
     {
         return $this->belongsTo(Sale::class);
     }
