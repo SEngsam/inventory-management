@@ -3,6 +3,7 @@
 namespace App\Livewire\Invoices;
 
 use App\Models\Customer;
+use App\Models\Invoice;
 use App\Models\Product;
 use App\Services\InvoiceService;
 use Illuminate\Validation\ValidationException;

@@ -71,8 +71,8 @@ class Product extends Model
 
     public function getImageUrlAttribute()
     {
-        return $this->product_image
-            ? asset('storage/'.$this->product_image)
+        return $this->image
+            ? asset('storage/'.$this->image)
             : asset('images/no-image.png');
     }
 
