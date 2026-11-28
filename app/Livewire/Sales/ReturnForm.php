@@ -43,7 +43,7 @@ class ReturnForm extends Component
         $this->authorize('create', SaleReturn::class);
         $this->items = [];
 
-        $sale = Sale::with('items.product')->find($saleId);
+        $sale = Sale::with('items.product')->find((int) $saleId);
 
         if (! $sale) {
             return;

@@ -22,6 +22,7 @@ class ReconcileStock extends Command
             ->leftJoinSub($ledger, 'ledger', 'ledger.product_id', '=', 'products.id')
             ->whereRaw('products.stock_quantity <> COALESCE(ledger.total, 0)')
             ->orderBy('products.id')
+            ->toBase()
             ->get(['products.id', 'products.sku', 'products.name', 'products.stock_quantity', DB::raw('COALESCE(ledger.total, 0) as ledger_total')]);
 
         if ($mismatches->isEmpty()) {

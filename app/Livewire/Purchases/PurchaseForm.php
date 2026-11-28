@@ -38,7 +38,7 @@ class PurchaseForm extends Component
         $this->products = Product::all();
 
         if ($purchaseId) {
-            $purchase = Purchase::with('items')->findOrFail($purchaseId);
+            $purchase = Purchase::with('items')->findOrFail((int) $purchaseId);
             $this->purchaseId = $purchase->id;
             $this->fill($purchase->only('supplier_id', 'purchase_date', 'reference_no', 'status', 'notes'));
             $this->items = $purchase->items->map(function ($item) {

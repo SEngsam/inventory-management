@@ -151,7 +151,7 @@ class StockService
     {
         $net = [];
 
-        StockMovement::query()
+        DB::table('stock_movements')
             ->where('reference_type', $reference->getMorphClass())
             ->where('reference_id', $reference->getKey())
             ->selectRaw('type, product_id, SUM(quantity) as net')
@@ -159,7 +159,7 @@ class StockService
             ->get()
             ->each(function ($row) use (&$net) {
                 if ((int) $row->net !== 0) {
-                    $net[$row->type->value][(int) $row->product_id] = (int) $row->net;
+                    $net[$row->type][(int) $row->product_id] = (int) $row->net;
                 }
             });
 

@@ -55,7 +55,7 @@ class InvoiceNumberService
             ->lockForUpdate()
             ->first();
 
-        return $row?->value ?? $default;
+        return $row->value ?? $default;
     }
 
     /**

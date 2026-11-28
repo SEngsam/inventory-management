@@ -36,7 +36,7 @@ class SaleForm extends Component
         $this->customers = Customer::all();
 
         if ($id) {
-            $sale = Sale::with('items')->findOrFail($id);
+            $sale = Sale::with('items')->findOrFail((int) $id);
             $this->saleId = $sale->id;
 
             $this->reference_no = $sale->reference_no;
@@ -82,8 +82,8 @@ class SaleForm extends Component
         if (Str::endsWith($key, '.product_id')) {
             $index = explode('.', $key)[0];
             $productId = $this->items[$index]['product_id'];
-            $product = Product::find($productId);
-            $this->items[$index]['unit_price'] = $product?->price ?? 0;
+            $product = Product::find((int) $productId);
+            $this->items[$index]['unit_price'] = $product->price ?? 0;
         }
     }
 
