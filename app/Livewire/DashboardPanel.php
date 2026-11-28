@@ -37,10 +37,11 @@ class DashboardPanel extends Component
         $this->productCount = Product::count();
         $this->invoiceCount = Invoice::count();
         $this->customerCount = Customer::count();
-        $this->salesTotal = SaleItem::sum('total');
+        $this->salesTotal = (float) SaleItem::whereHas('sale', fn ($query) => $query->where('status', Sale::STATUS_COMPLETED))->sum('total');
         $this->returnsTotal = SaleReturnItem::sum('total');
 
         $this->monthlySales = Sale::with('items')
+            ->where('status', Sale::STATUS_COMPLETED)
             ->whereYear('sale_date', now()->year)
             ->get()
             ->groupBy(function ($sale) {
@@ -54,6 +55,8 @@ class DashboardPanel extends Component
             ->toArray();
         $this->topSellingProducts = DB::table('sale_items')
             ->join('products', 'products.id', '=', 'sale_items.product_id')
+            ->join('sales', 'sales.id', '=', 'sale_items.sale_id')
+            ->where('sales.status', Sale::STATUS_COMPLETED)
             ->selectRaw('products.name, SUM(sale_items.quantity) as quantity')
             ->groupBy('sale_items.product_id', 'products.name')
             ->orderByDesc('quantity')
