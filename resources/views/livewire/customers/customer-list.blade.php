@@ -1,12 +1,12 @@
 <div>
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
         <div class="flex-grow-1">
-            <h4 class="fs-18 fw-semibold m-0">Customers List</h4>
+            <h4 class="fs-18 fw-semibold m-0">{{ __('Customers List') }}</h4>
         </div>
         <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
-                <li class="breadcrumb-item"><a href="javascript: void(0);">Customers</a></li>
-                <li class="breadcrumb-item active">Customers List</li>
+                <li class="breadcrumb-item"><a href="javascript: void(0);">{{ __('Customers') }}</a></li>
+                <li class="breadcrumb-item active">{{ __('Customers List') }}</li>
             </ol>
         </div>
     </div>
@@ -20,7 +20,7 @@
                         {{ session('message') }}
                     </div>
                     <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                        aria-label="Close"></button>
+                        aria-label="{{ __('Close') }}"></button>
                 </div>
             </div>
         </div>
@@ -28,14 +28,14 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="card-title mb-0">Customers</h5>
+            <h5 class="card-title mb-0">{{ __('Customers') }}</h5>
             <div>
                 <a href="{{ route('customers.create') }}" class="btn btn-primary me-2">
-                    <i class="mdi mdi-plus"></i> Add
+                    <i class="mdi mdi-plus"></i> {{ __('Add') }}
                 </a>
                 <button class="btn btn-danger" wire:click="deleteSelected"
                     @if (count($selectedCustomers) == 0) disabled @endif>
-                    <i class="mdi mdi-trash-can"></i> Delete
+                    <i class="mdi mdi-trash-can"></i> {{ __('Delete') }}
                 </button>
             </div>
         </div>
@@ -46,12 +46,12 @@
                     <thead>
                         <tr>
                             <th><input type="checkbox" wire:model.live="selectAll"></th>
-                            <th>Name</th>
-                            <th>Company</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>Note</th>
-                            <th>Actions</th>
+                            <th>{{ __('Name') }}</th>
+                            <th>{{ __('Company') }}</th>
+                            <th>{{ __('Email') }}</th>
+                            <th>{{ __('Phone') }}</th>
+                            <th>{{ __('Note') }}</th>
+                            <th>{{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -71,7 +71,7 @@
                                         <i class="mdi mdi-pencil text-muted fs-18 rounded-2 border p-1 me-1"></i>
                                     </a>
                                     <button wire:click="delete({{ $customer->id }})"
-                                        onclick="confirm('Are you sure?') || event.stopImmediatePropagation()"
+                                        onclick="confirm(@js(__('Are you sure?'))) || event.stopImmediatePropagation()"
                                         class="btn btn-sm btn-outline-danger">
                                         <i class="mdi mdi-delete"></i>
                                     </button>
@@ -79,7 +79,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center text-muted">No customers found.</td>
+                                <td colspan="7" class="text-center text-muted">{{ __('No customers found.') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

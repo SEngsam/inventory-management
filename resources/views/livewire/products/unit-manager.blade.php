@@ -1,13 +1,13 @@
 <div>
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
     <div class="flex-grow-1">
-        <h4 class="fs-18 fw-semibold m-0">Units</h4>
+        <h4 class="fs-18 fw-semibold m-0">{{ __('Units') }}</h4>
     </div>
 
     <div class="text-end">
         <ol class="breadcrumb m-0 py-0">
-            <li class="breadcrumb-item"><a href="javascript: void(0);">Products</a></li>
-            <li class="breadcrumb-item active">Units</li>
+            <li class="breadcrumb-item"><a href="javascript: void(0);">{{ __('Products') }}</a></li>
+            <li class="breadcrumb-item active">{{ __('Units') }}</li>
         </ol>
     </div>
 </div>
@@ -22,7 +22,7 @@
                              {{ session('message') }}
                          </div>
                          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                             aria-label="Close"></button>
+                             aria-label="{{ __('Close') }}"></button>
                      </div>
                  </div>
              </div>
@@ -30,16 +30,16 @@
 
          <div class="card">
              <div class="card-header d-flex justify-content-between align-items-center">
-                 <h5 class="card-title mb-0">Units List</h5>
+                 <h5 class="card-title mb-0">{{ __('Units List') }}</h5>
 
                  <div>
 
 
                      <button class="btn btn-primary me-2" onclick="showUnitModal()"><i
-                             class="mdi mdi-plus"></i>Add</button>
+                             class="mdi mdi-plus"></i>{{ __('Add') }}</button>
                      <button class="btn btn-danger" wire:click="deleteSelected"
                          @if (count($selectedUnits) == 0) disabled @endif>
-                         <i class="mdi mdi-trash-can"></i>Delete
+                         <i class="mdi mdi-trash-can"></i>{{ __('Delete') }}
                      </button>
                  </div>
              </div>
@@ -51,12 +51,12 @@
                          <thead>
                              <tr>
                                  <th>#</th>
-                                 <th>Name</th>
-                                 <th>Short Code</th>
-                                 <th>Base Unit</th>
-                                 <th>Operator</th>
-                                 <th>Operator Value</th>
-                                 <th>Actions</th>
+                                 <th>{{ __('Name') }}</th>
+                                 <th>{{ __('Short Code') }}</th>
+                                 <th>{{ __('Base Unit') }}</th>
+                                 <th>{{ __('Operator') }}</th>
+                                 <th>{{ __('Operator Value') }}</th>
+                                 <th>{{ __('Actions') }}</th>
                              </tr>
                          </thead>
                          <tbody>
@@ -83,7 +83,7 @@
                                  </tr>
                              @empty
                                  <tr>
-                                     <td colspan="6" class="text-center text-muted">No units found.</td>
+                                     <td colspan="6" class="text-center text-muted">{{ __('No units found.') }}</td>
                                  </tr>
                              @endforelse
                          </tbody>
@@ -97,28 +97,28 @@
                  <div class="modal-content">
                      <form wire:submit.prevent="save">
                          <div class="modal-header">
-                             <h5 class="modal-title">{{ $isEdit ? 'Edit Unit' : 'Add Unit' }}</h5>
+                             <h5 class="modal-title">{{ $isEdit ? __('Edit Unit') : __('Add Unit') }}</h5>
                              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                          </div>
                          <div class="modal-body">
                              <div class="mb-3">
-                                 <label>Name</label>
+                                 <label>{{ __('Name') }}</label>
                                  <input type="text" wire:model.defer="name" class="form-control" />
                                  @error('name')
                                      <small class="text-danger">{{ $message }}</small>
                                  @enderror
                              </div>
                              <div class="mb-3">
-                                 <label>Short Code</label>
+                                 <label>{{ __('Short Code') }}</label>
                                  <input type="text" wire:model.defer="short_code" class="form-control" />
                                  @error('short_code')
                                      <small class="text-danger">{{ $message }}</small>
                                  @enderror
                              </div>
                              <div class="mb-3">
-                                 <label>Base Unit</label>
+                                 <label>{{ __('Base Unit') }}</label>
                                  <select class="form-select" wire:model.live="base_unit_id">
-                                     <option value="">Select base unit</option>
+                                     <option value="">{{ __('Select base unit') }}</option>
                                      @foreach ($units as $u)
                                          <option value="{{ $u->id }}">{{ $u->name }}</option>
                                      @endforeach
@@ -130,11 +130,11 @@
 
                              @if ($base_unit_id)
                                  <div class="mb-3">
-                                     <label>Operator</label>
+                                     <label>{{ __('Operator') }}</label>
                                      <select class="form-select" wire:model="operator">
-                                         <option value="">Select operator</option>
-                                         <option value="*">Multiply (*)</option>
-                                         <option value="/">Divide (/)</option>
+                                         <option value="">{{ __('Select operator') }}</option>
+                                         <option value="*">{{ __('Multiply (*)') }}</option>
+                                         <option value="/">{{ __('Divide (/)') }}</option>
                                      </select>
                                      @error('operator')
                                          <small class="text-danger">{{ $message }}</small>
@@ -142,7 +142,7 @@
                                  </div>
 
                                  <div class="mb-3">
-                                     <label>Operator Value</label>
+                                     <label>{{ __('Operator Value') }}</label>
                                      <input type="number" step="0.01" wire:model="operator_value"
                                          class="form-control" />
                                      @error('operator_value')
@@ -153,8 +153,8 @@
 
                          </div>
                          <div class="modal-footer">
-                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                             <button type="submit" class="btn btn-primary">{{ $isEdit ? 'Update' : 'Save' }}</button>
+                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('Cancel') }}</button>
+                             <button type="submit" class="btn btn-primary">{{ $isEdit ? __('Update') : __('Save') }}</button>
                          </div>
                      </form>
                  </div>

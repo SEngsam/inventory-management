@@ -1,13 +1,13 @@
 <div>
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
         <div class="flex-grow-1">
-            <h4 class="fs-18 fw-semibold m-0">Invoices</h4>
+            <h4 class="fs-18 fw-semibold m-0">{{ __('Invoices') }}</h4>
         </div>
 
         <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
-                <li class="breadcrumb-item"><a href="javascript: void(0);">Invoices</a></li>
-                <li class="breadcrumb-item active">Invoices List</li>
+                <li class="breadcrumb-item"><a href="javascript: void(0);">{{ __('Invoices') }}</a></li>
+                <li class="breadcrumb-item active">{{ __('Invoices List') }}</li>
             </ol>
         </div>
     </div>
@@ -18,14 +18,14 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="card-title mb-0">Invoices</h5>
+                    <h5 class="card-title mb-0">{{ __('Invoices') }}</h5>
                     <div>
                         <a href="{{ route('invoices.create') }}" class="btn btn-primary me-2">
-                            <i class="mdi mdi-plus"></i> Create Invoice
+                            <i class="mdi mdi-plus"></i> {{ __('Create Invoice') }}
                         </a>
                         <button class="btn btn-danger" wire:click="deleteSelected"
                             @if (count($selectedInvoices) == 0) disabled @endif>
-                            <i class="mdi mdi-trash-can"></i> Delete
+                            <i class="mdi mdi-trash-can"></i> {{ __('Delete') }}
                         </button>
                     </div>
 
@@ -39,13 +39,13 @@
                                     <th>
                                         <input type="checkbox" wire:model.live="selectAll" class="me-2" />
                                     </th>
-                                    <th>Invoice Number</th>
-                                    <th>Customer</th>
-                                    <th>Items Count</th>
-                                    <th>Total</th>
-                                    <th>Issued At</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
+                                    <th>{{ __('Invoice Number') }}</th>
+                                    <th>{{ __('Customer') }}</th>
+                                    <th>{{ __('Items Count') }}</th>
+                                    <th>{{ __('Total') }}</th>
+                                    <th>{{ __('Issued At') }}</th>
+                                    <th>{{ __('Status') }}</th>
+                                    <th>{{ __('Actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -72,10 +72,10 @@
                                             {{ number_format($invoice->total, 2) }} ₪
                                         </td>
                                         <td>
-                                            {{ \Carbon\Carbon::parse($invoice->issued_at)->format('d M Y') }}
+                                            {{ \Carbon\Carbon::parse($invoice->issued_at)->translatedFormat('d M Y') }}
                                         </td>
                                         <td>
-                                            Recorded
+                                            {{ __('Recorded') }}
                                         </td>
                                         <td>
                                             <a href="{{ route('invoices.show', $invoice->id) }}">
@@ -88,7 +88,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="7" class="text-center text-muted">No invoices found yet</td>
+                                        <td colspan="7" class="text-center text-muted">{{ __('No invoices found yet') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>

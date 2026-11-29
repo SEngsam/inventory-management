@@ -1,12 +1,12 @@
 <div>
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
         <div class="flex-grow-1">
-            <h4 class="fs-18 fw-semibold m-0">Roles</h4>
+            <h4 class="fs-18 fw-semibold m-0">{{ __('Roles') }}</h4>
         </div>
         <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
-                <li class="breadcrumb-item"><a href="javascript: void(0);">Users</a></li>
-                <li class="breadcrumb-item active">Roles</li>
+                <li class="breadcrumb-item"><a href="javascript: void(0);">{{ __('Users') }}</a></li>
+                <li class="breadcrumb-item active">{{ __('Roles') }}</li>
             </ol>
         </div>
     </div>
@@ -20,7 +20,7 @@
                         {{ session('message') }}
                     </div>
                     <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                        aria-label="Close"></button>
+                        aria-label="{{ __('Close') }}"></button>
                 </div>
             </div>
         </div>
@@ -28,11 +28,11 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="card-title mb-0">Roles</h5>
+            <h5 class="card-title mb-0">{{ __('Roles') }}</h5>
 
             <div>
                 <button class="btn btn-primary" wire:click="openCreate">
-                    <i class="mdi mdi-plus"></i> Add
+                    <i class="mdi mdi-plus"></i> {{ __('Add') }}
                 </button>
             </div>
         </div>
@@ -41,7 +41,7 @@
 
             <div class="row mb-3">
                 <div class="col-md-4">
-                    <input type="text" class="form-control" placeholder="Search role..."
+                    <input type="text" class="form-control" placeholder="{{ __('Search role...') }}"
                         wire:model.live="search">
                 </div>
             </div>
@@ -50,9 +50,9 @@
                 <table class="table table-traffic mb-0">
                     <thead>
                         <tr>
-                            <th>Name</th>
-                            <th>Permissions</th>
-                            <th style="width: 120px;">Actions</th>
+                            <th>{{ __('Name') }}</th>
+                            <th>{{ __('Permissions') }}</th>
+                            <th style="width: 120px;">{{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -70,7 +70,7 @@
                                     </a>
 
                                     <button wire:click="delete({{ $role->id }})"
-                                        onclick="confirm('Are you sure?') || event.stopImmediatePropagation()"
+                                        onclick="confirm(@js(__('Are you sure?'))) || event.stopImmediatePropagation()"
                                         class="btn btn-sm btn-outline-danger">
                                         <i class="mdi mdi-delete"></i>
                                     </button>
@@ -78,7 +78,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="text-center text-muted">No roles found.</td>
+                                <td colspan="3" class="text-center text-muted">{{ __('No roles found.') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -97,9 +97,9 @@
 
                 <div class="modal-header">
                     <h5 class="modal-title">
-                        {{ $isEdit ? 'Edit Role' : 'Add Role' }}
+                        {{ $isEdit ? __('Edit Role') : __('Add Role') }}
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"
                         wire:click="resetForm"></button>
                 </div>
 
@@ -107,14 +107,14 @@
                     <form wire:submit.prevent="save">
 
                         <div class="mb-3">
-                            <label class="form-label">Role name</label>
+                            <label class="form-label">{{ __('Role name') }}</label>
                             <input wire:model.defer="name" type="text" class="form-control">
                             @error('name') <small class="text-danger">{{ $message }}</small> @enderror
                         </div>
 
                         <div class="mb-2 d-flex justify-content-between align-items-center">
-                            <label class="form-label mb-0">Permissions</label>
-                            <small class="text-muted">Selected: {{ count($selectedPermissions) }}</small>
+                            <label class="form-label mb-0">{{ __('Permissions') }}</label>
+                            <small class="text-muted">{{ __('Selected:') }} {{ count($selectedPermissions) }}</small>
                         </div>
 
                         <div class="row g-3">
@@ -125,7 +125,7 @@
                                             <div class="fw-semibold text-capitalize">{{ $groupKey }}</div>
                                             <button type="button" class="btn btn-sm btn-outline-secondary"
                                                 wire:click="toggleGroup('{{ $groupKey }}')">
-                                                Toggle
+                                                {{ __('Toggle') }}
                                             </button>
                                         </div>
 
@@ -146,9 +146,9 @@
 
                         <div class="d-flex justify-content-end gap-2 mt-3">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
-                                wire:click="resetForm">Cancel</button>
+                                wire:click="resetForm">{{ __('Cancel') }}</button>
                             <button type="submit" class="btn btn-success">
-                                {{ $isEdit ? 'Update' : 'Save' }}
+                                {{ $isEdit ? __('Update') : __('Save') }}
                             </button>
                         </div>
 

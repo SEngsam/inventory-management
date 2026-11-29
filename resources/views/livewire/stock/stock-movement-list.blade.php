@@ -47,11 +47,11 @@
                     <tbody>
                         @forelse ($movements as $movement)
                             <tr wire:key="movement-{{ $movement->id }}">
-                                <td>{{ $movement->created_at->format('Y-m-d H:i') }}</td>
+                                <td><bdi dir="ltr">{{ $movement->created_at->format('Y-m-d H:i') }}</bdi></td>
                                 <td>{{ $movement->product->name }}</td>
                                 <td>{{ __('stock.types.'.$movement->type->value) }}</td>
                                 <td class="text-end fw-semibold {{ $movement->quantity > 0 ? 'text-success' : 'text-danger' }}">
-                                    {{ $movement->quantity > 0 ? '+' : '' }}{{ $movement->quantity }}
+                                    <bdi dir="ltr">{{ $movement->quantity > 0 ? '+' : '' }}{{ $movement->quantity }}</bdi>
                                 </td>
                                 <td class="text-end">{{ $movement->balance_after }}</td>
                                 <td>
@@ -73,7 +73,7 @@
                                     @endswitch
                                 </td>
                                 <td>{{ $movement->user?->name ?? '-' }}</td>
-                                <td class="text-muted">{{ $movement->note }}</td>
+                                <td class="text-muted">{{ $movement->note ? __($movement->note) : '' }}</td>
                             </tr>
                         @empty
                             <tr>

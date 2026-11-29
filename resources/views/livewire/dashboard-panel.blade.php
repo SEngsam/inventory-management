@@ -2,7 +2,7 @@
 
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
         <div class="flex-grow-1">
-            <h4 class="fs-18 fw-semibold m-0">Dashboard</h4>
+            <h4 class="fs-18 fw-semibold m-0">{{ __('Dashboard') }}</h4>
         </div>
     </div>
 
@@ -15,7 +15,7 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="d-flex align-items-center">
-                                <div class="fs-14 mb-1">Total Products</div>
+                                <div class="fs-14 mb-1">{{ __('Total Products') }}</div>
                             </div>
 
                             <div class="d-flex align-items-baseline mb-2">
@@ -36,7 +36,7 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="d-flex align-items-center">
-                                <div class="fs-14 mb-1">Total Customers</div>
+                                <div class="fs-14 mb-1">{{ __('Total Customers') }}</div>
                             </div>
 
                             <div class="d-flex align-items-baseline mb-2">
@@ -57,7 +57,7 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="d-flex align-items-center">
-                                <div class="fs-14 mb-1">Total Sales</div>
+                                <div class="fs-14 mb-1">{{ __('Total Sales') }}</div>
                             </div>
 
                             <div class="d-flex align-items-baseline mb-2">
@@ -76,7 +76,7 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="d-flex align-items-center">
-                                <div class="fs-14 mb-1">Total Returns</div>
+                                <div class="fs-14 mb-1">{{ __('Total Returns') }}</div>
                             </div>
 
                             <div class="d-flex align-items-baseline mb-2">
@@ -104,7 +104,7 @@
                         <div class="border border-dark rounded-2 me-2 widget-icons-sections">
                             <i data-feather="bar-chart" class="widgets-icons"></i>
                         </div>
-                        <h5 class="card-title mb-0">Monthly Sales</h5>
+                        <h5 class="card-title mb-0">{{ __('Monthly Sales') }}</h5>
                     </div>
                 </div>
 
@@ -123,7 +123,7 @@
                         <div class="border border-dark rounded-2 me-2 widget-icons-sections">
                             <i data-feather="shopping-cart" class="widgets-icons"></i>
                         </div>
-                        <h5 class="card-title mb-0">Top Selling Products</h5>
+                        <h5 class="card-title mb-0">{{ __('Top Selling Products') }}</h5>
                     </div>
                 </div>
 
@@ -132,9 +132,9 @@
                         <table class="table table-traffic mb-0">
                             <thead>
                                 <tr>
-                                    <th>Product</th>
-                                    <th>Sales</th>
-                                    <th colspan="2">Share</th>
+                                    <th>{{ __('Product') }}</th>
+                                    <th>{{ __('Sales') }}</th>
+                                    <th colspan="2">{{ __('Share') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -180,7 +180,7 @@
                         <div class="border border-dark rounded-2 me-2 widget-icons-sections">
                             <i data-feather="rotate-ccw" class="widgets-icons"></i>
                         </div>
-                        <h5 class="card-title mb-0">Recent Returns</h5>
+                        <h5 class="card-title mb-0">{{ __('Recent Returns') }}</h5>
                     </div>
                 </div>
 
@@ -189,10 +189,10 @@
                         <table class="table table-traffic mb-0">
                             <thead>
                                 <tr>
-                                    <th>Reference No</th>
-                                    <th>Return Date</th>
-                                    <th>Customer</th>
-                                    <th>Total Amount</th>
+                                    <th>{{ __('Reference No') }}</th>
+                                    <th>{{ __('Return Date') }}</th>
+                                    <th>{{ __('Customer') }}</th>
+                                    <th>{{ __('Total Amount') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -200,12 +200,12 @@
                                     <tr>
                                         <td>{{ $return->reference_no }}</td>
                                         <td>{{ $return->return_date->format('Y-m-d') }}</td>
-                                        <td>{{ $return->customer?->name ?? 'N/A' }}</td>
+                                        <td>{{ $return->customer?->name ?? __('N/A') }}</td>
                                         <td>${{ number_format($return->total, 2) }}</td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="text-center">No recent returns found.</td>
+                                        <td colspan="4" class="text-center">{{ __('No recent returns found.') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -225,7 +225,7 @@
                         <div class="border border-dark rounded-2 me-2 widget-icons-sections">
                             <i data-feather="dollar-sign" class="widgets-icons"></i>
                         </div>
-                        <h5 class="card-title mb-0">Recent Sales</h5>
+                        <h5 class="card-title mb-0">{{ __('Recent Sales') }}</h5>
                     </div>
                 </div>
 
@@ -234,10 +234,10 @@
                         <table class="table table-traffic mb-0">
                             <thead>
                                 <tr>
-                                    <th>Ref No</th>
-                                    <th>Customer</th>
-                                    <th>Date</th>
-                                    <th class="text-end">Total</th>
+                                    <th>{{ __('Ref No') }}</th>
+                                    <th>{{ __('Customer') }}</th>
+                                    <th>{{ __('Date') }}</th>
+                                    <th class="text-end">{{ __('Total') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -248,15 +248,15 @@
                                                 {{ $sale->reference_no }}
                                             </a>
                                         </td>
-                                        <td>{{ $sale->customer?->name ?? 'Walk-in' }}</td>
-                                        <td>{{ $sale->sale_date->format('d M Y') }}</td>
+                                        <td>{{ $sale->customer?->name ?? __('Walk-in') }}</td>
+                                        <td>{{ $sale->sale_date->translatedFormat('d M Y') }}</td>
                                         <td class="text-end">
                                             ${{ number_format($sale->items->sum('total'), 2) }}
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="text-center text-muted">No recent sales found.</td>
+                                        <td colspan="4" class="text-center text-muted">{{ __('No recent sales found.') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>

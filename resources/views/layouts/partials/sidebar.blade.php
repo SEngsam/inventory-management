@@ -25,12 +25,12 @@
 
             <!-- Main Navigation -->
             <ul id="side-menu">
-                <li class="menu-title">Menu</li>
+                <li class="menu-title">{{ __('Menu') }}</li>
 
                 <li>
                     <a href="{{ route('dashboard') }}" class="tp-link">
                         <i data-feather="home"></i>
-                        <span> Dashboard </span>
+                        <span> {{ __('Dashboard') }} </span>
                     </a>
                 </li>
 
@@ -38,40 +38,40 @@
                 <li>
                     <a href="#sidebarProduct" data-bs-toggle="collapse">
                         <i data-feather="box"></i>
-                        <span> Product </span>
+                        <span> {{ __('Product') }} </span>
                         <span class="menu-arrow"></span>
                     </a>
                     <div class="collapse" id="sidebarProduct">
                         <ul class="nav-second-level">
                             <li><a href="{{ route('products.categories') }}"
-                                    class="tp-link">Categories</a></li>
-                            <li><a href="{{ route('products.list') }}" class="tp-link">Products</a></li>
-                            <li><a href="{{ route('products.units') }}" class="tp-link">Units</a></li>
-                            <li><a href="{{ route('products.brands') }}" class="tp-link">Brands</a></li>
+                                    class="tp-link">{{ __('Categories') }}</a></li>
+                            <li><a href="{{ route('products.list') }}" class="tp-link">{{ __('Products') }}</a></li>
+                            <li><a href="{{ route('products.units') }}" class="tp-link">{{ __('Units') }}</a></li>
+                            <li><a href="{{ route('products.brands') }}" class="tp-link">{{ __('Brands') }}</a></li>
                         </ul>
                     </div>
                 </li>
 
                 <!-- Core Operations -->
-                <li class="menu-title">Operations</li>
+                <li class="menu-title">{{ __('Operations') }}</li>
 
                 <li>
                     <a href="{{ route('purchases.index') }}" class="tp-link">
                         <i data-feather="shopping-cart"></i>
-                        <span> Purchases </span>
+                        <span> {{ __('Purchases') }} </span>
                     </a>
                 </li>
                 <li>
                     <a href="#sidebarSales" data-bs-toggle="collapse">
                         <i data-feather="box"></i>
-                        <span> Sales </span>
+                        <span> {{ __('Sales') }} </span>
                         <span class="menu-arrow"></span>
                     </a>
                     <div class="collapse" id="sidebarSales">
                         <ul class="nav-second-level">
-                            <li><a href="{{ route('sales.index') }}" class="tp-link">Sales</a></li>
+                            <li><a href="{{ route('sales.index') }}" class="tp-link">{{ __('Sales') }}</a></li>
 
-                            <li><a href="{{ route('sale-returns.index') }}" class="tp-link">Return Sales</a>
+                            <li><a href="{{ route('sale-returns.index') }}" class="tp-link">{{ __('Return Sales') }}</a>
                             </li>
 
                         </ul>
@@ -86,45 +86,45 @@
                 </li>
 
                 <!-- Management -->
-                <li class="menu-title">Management</li>
+                <li class="menu-title">{{ __('Management') }}</li>
 
                 <li>
                     <a href="{{ route('customers.index') }}" class="tp-link">
                         <i data-feather="users"></i>
-                        <span> Customers </span>
+                        <span> {{ __('Customers') }} </span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('suppliers.index') }}" class="tp-link">
                         <i data-feather="truck"></i>
-                        <span> Suppliers </span>
+                        <span> {{ __('Suppliers') }} </span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('invoices.index') }}" class="tp-link">
                         <i data-feather="file-text"></i>
-                        <span> Invoices </span>
+                        <span> {{ __('Invoices') }} </span>
                     </a>
                 </li>
 
                 <!-- Settings -->
-                <li class="menu-title">Settings</li>
+                <li class="menu-title">{{ __('Settings') }}</li>
                 <li>
                     <a href="#sidebarSettings" data-bs-toggle="collapse">
                         <i data-feather="box"></i>
-                        <span> Settings </span>
+                        <span> {{ __('Settings') }} </span>
                         <span class="menu-arrow"></span>
                     </a>
                     <div class="collapse" id="sidebarSettings">
                         <ul class="nav-second-level">
-                            <li><a href="{{ route('settings.general') }}" class="tp-link">General Settings</a></li>
-                            <li><a href="{{ route('settings.currencies') }}" class="tp-link">Currencies</a></li>
+                            <li><a href="{{ route('settings.general') }}" class="tp-link">{{ __('General Settings') }}</a></li>
+                            <li><a href="{{ route('settings.currencies') }}" class="tp-link">{{ __('Currencies') }}</a></li>
                             <li><a href="{{ route('settings.invoices') }}" class="tp-link">{{ __('Invoice settings') }}</a></li>
 
                             <!-- New User Management Section -->
-                            <li><a href="{{ route('users.index') }}" class="tp-link">Users</a></li>
+                            <li><a href="{{ route('users.index') }}" class="tp-link">{{ __('Users') }}</a></li>
                             <!-- Users Management -->
-                            <li><a href="{{ route('users.roles') }}" class="tp-link">User Roles</a></li>
+                            <li><a href="{{ route('users.roles') }}" class="tp-link">{{ __('User Roles') }}</a></li>
                             <!-- User Roles Management -->
 
                         </ul>

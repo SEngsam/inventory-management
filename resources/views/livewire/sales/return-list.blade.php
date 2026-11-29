@@ -1,7 +1,7 @@
 <div>
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
         <div class="flex-grow-1">
-            <h4 class="fs-18 fw-semibold m-0">Sale Returns List</h4>
+            <h4 class="fs-18 fw-semibold m-0">{{ __('Sale Returns List') }}</h4>
         </div>
     </div>
 
@@ -9,9 +9,9 @@
 
     <div class="card mb-4">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Sale Returns</h5>
+            <h5 class="mb-0">{{ __('Sale Returns') }}</h5>
             <a href="{{ route('sale-returns.create') }}" class="btn btn-primary btn-sm">
-                <i class="mdi mdi-plus"></i> New Return
+                <i class="mdi mdi-plus"></i> {{ __('New Return') }}
             </a>
         </div>
 
@@ -19,17 +19,17 @@
 
             <div class="row mb-3">
                 <div class="col-md-3">
-                    <label>From Date</label>
+                    <label>{{ __('From Date') }}</label>
                     <input type="date" class="form-control" wire:model="filter.from">
                 </div>
                 <div class="col-md-3">
-                    <label>To Date</label>
+                    <label>{{ __('To Date') }}</label>
                     <input type="date" class="form-control" wire:model="filter.to">
                 </div>
                 <div class="col-md-4">
-                    <label>Customer</label>
+                    <label>{{ __('Customer') }}</label>
                     <select class="form-select" wire:model="filter.customer_id">
-                        <option value="">All Customers</option>
+                        <option value="">{{ __('All Customers') }}</option>
                         @foreach ($customers as $customer)
                             <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                         @endforeach
@@ -45,12 +45,12 @@
                                 <th>
                                     <input class="form-check-input" type="checkbox" wire:model="selectAll" />
                                 </th>
-                                <th>Reference</th>
-                                <th>Sale Ref</th>
-                                <th>Customer</th>
-                                <th>Return Date</th>
-                                <th>Total Returned</th>
-                                <th>Actions</th>
+                                <th>{{ __('Reference') }}</th>
+                                <th>{{ __('Sale Ref') }}</th>
+                                <th>{{ __('Customer') }}</th>
+                                <th>{{ __('Return Date') }}</th>
+                                <th>{{ __('Total Returned') }}</th>
+                                <th>{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -62,7 +62,7 @@
                                     </td>
                                     <td>{{ $return->reference_no }}</td>
                                     <td>{{ $return->sale->reference_no ?? '-' }}</td>
-                                    <td>{{ $return->sale->customer->name ?? 'N/A' }}</td>
+                                    <td>{{ $return->sale->customer->name ?? __('N/A') }}</td>
                                     <td>{{ \Carbon\Carbon::parse($return->return_date)->format('Y-m-d') }}</td>
                                     <td>
                                         {{ number_format($return->items->sum(fn($i) => $i->quantity * $i->unit_price), 2) }}
@@ -73,14 +73,14 @@
                                             <i class="mdi mdi-eye text-muted fs-18 rounded-2 border p-1 me-1"></i>
                                         </a>
                                         <button wire:click="confirmDelete({{ $return->id }})"
-                                            onclick="return confirm('Are you sure?')">
+                                            onclick="return confirm(@js(__('Are you sure?')))">
                                             <i class="mdi mdi-delete text-danger fs-18 rounded-2 border p-1"></i>
                                         </button>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="text-center text-muted">No sale returns found.</td>
+                                    <td colspan="7" class="text-center text-muted">{{ __('No sale returns found.') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

@@ -1,13 +1,13 @@
 <div>
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
     <div class="flex-grow-1">
-        <h4 class="fs-18 fw-semibold m-0">Category</h4>
+        <h4 class="fs-18 fw-semibold m-0">{{ __('Category') }}</h4>
     </div>
 
     <div class="text-end">
         <ol class="breadcrumb m-0 py-0">
-            <li class="breadcrumb-item"><a href="javascript: void(0);">Products</a></li>
-            <li class="breadcrumb-item active">Category</li>
+            <li class="breadcrumb-item"><a href="javascript: void(0);">{{ __('Products') }}</a></li>
+            <li class="breadcrumb-item active">{{ __('Category') }}</li>
         </ol>
     </div>
 </div>
@@ -22,7 +22,7 @@
                             {{ session('message') }}
                         </div>
                         <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                            aria-label="Close"></button>
+                            aria-label="{{ __('Close') }}"></button>
                     </div>
                 </div>
             </div>
@@ -30,14 +30,14 @@
 
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="card-title mb-0">Categories List</h5>
+                <h5 class="card-title mb-0">{{ __('Categories List') }}</h5>
                 <div>
                     <button class="btn btn-primary me-2" onclick="showCategoryModal()">
-                        <i class="mdi mdi-plus"></i> Add
+                        <i class="mdi mdi-plus"></i> {{ __('Add') }}
                     </button>
                     <button class="btn btn-danger" wire:click="deleteSelected"
                         @if (count($selectedCategories) == 0) disabled @endif>
-                        <i class="mdi mdi-trash-can"></i> Delete
+                        <i class="mdi mdi-trash-can"></i> {{ __('Delete') }}
                     </button>
                 </div>
             </div>
@@ -48,9 +48,9 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Name</th>
-                                <th>Code</th>
-                                <th>Actions</th>
+                                <th>{{ __('Name') }}</th>
+                                <th>{{ __('Code') }}</th>
+                                <th>{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -70,7 +70,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="text-center text-muted">No categories found.</td>
+                                    <td colspan="4" class="text-center text-muted">{{ __('No categories found.') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -85,20 +85,20 @@
                 <div class="modal-content">
                     <form wire:submit.prevent="save">
                         <div class="modal-header">
-                            <h5 class="modal-title">{{ $isEdit ? 'Edit Category' : 'Add Category' }}</h5>
+                            <h5 class="modal-title">{{ $isEdit ? __('Edit Category') : __('Add Category') }}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                 wire:click="resetForm"></button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-3">
-                                <label>Name</label>
+                                <label>{{ __('Name') }}</label>
                                 <input type="text" wire:model.defer="name" class="form-control" />
                                 @error('name')
                                     <small class="text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label>Code</label>
+                                <label>{{ __('Code') }}</label>
                                 <input type="text" wire:model.defer="code" class="form-control" />
                                 @error('code')
                                     <small class="text-danger">{{ $message }}</small>
@@ -107,8 +107,8 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" wire:click="resetForm" class="btn btn-secondary"
-                                data-bs-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn btn-primary">{{ $isEdit ? 'Update' : 'Save' }}</button>
+                                data-bs-dismiss="modal">{{ __('Cancel') }}</button>
+                            <button type="submit" class="btn btn-primary">{{ $isEdit ? __('Update') : __('Save') }}</button>
                         </div>
                     </form>
                 </div>

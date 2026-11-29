@@ -8,8 +8,8 @@
 
     <div class="card shadow-sm">
         <div class="card-header">
-            <h5 class="mb-0">Company & Branding</h5>
-            <small class="text-muted">Manage company details and logo</small>
+            <h5 class="mb-0">{{ __('Company & Branding') }}</h5>
+            <small class="text-muted">{{ __('Manage company details and logo') }}</small>
         </div>
 
         <div class="card-body">
@@ -18,7 +18,7 @@
                 <div class="row g-3">
 
                     <div class="col-md-6">
-                        <label class="form-label">Company Name *</label>
+                        <label class="form-label">{{ __('Company Name *') }}</label>
                         <input type="text" class="form-control"
                                wire:model.defer="company_name">
                         @error('company_name')
@@ -27,37 +27,37 @@
                     </div>
 
                     <div class="col-md-6">
-                        <label class="form-label">Legal Name</label>
+                        <label class="form-label">{{ __('Legal Name') }}</label>
                         <input type="text" class="form-control"
                                wire:model.defer="legal_name">
                     </div>
 
                     <div class="col-md-6">
-                        <label class="form-label">Tax Number</label>
+                        <label class="form-label">{{ __('Tax Number') }}</label>
                         <input type="text" class="form-control"
                                wire:model.defer="tax_number">
                     </div>
 
                     <div class="col-md-6">
-                        <label class="form-label">Email</label>
+                        <label class="form-label">{{ __('Email') }}</label>
                         <input type="email" class="form-control"
                                wire:model.defer="email">
                     </div>
 
                     <div class="col-md-6">
-                        <label class="form-label">Phone</label>
+                        <label class="form-label">{{ __('Phone') }}</label>
                         <input type="text" class="form-control"
                                wire:model.defer="phone">
                     </div>
 
                     <div class="col-md-6">
-                        <label class="form-label">Website</label>
+                        <label class="form-label">{{ __('Website') }}</label>
                         <input type="text" class="form-control"
                                wire:model.defer="website">
                     </div>
 
                     <div class="col-12">
-                        <label class="form-label">Address</label>
+                        <label class="form-label">{{ __('Address') }}</label>
                         <textarea class="form-control"
                                   rows="2"
                                   wire:model.defer="address"></textarea>
@@ -66,7 +66,7 @@
                     <hr class="my-3">
 
                     <div class="col-md-6">
-                        <label class="form-label">Company Logo</label>
+                        <label class="form-label">{{ __('Company Logo') }}</label>
                         <input type="file" class="form-control"
                                wire:model="logo">
 
@@ -76,7 +76,7 @@
 
                         <div wire:loading wire:target="logo"
                              class="text-muted small mt-2">
-                            Uploading...
+                            {{ __('Uploading...') }}
                         </div>
                     </div>
 
@@ -85,7 +85,7 @@
                         @if($current_logo)
                             <div class="mb-2">
                                 <label class="form-label d-block">
-                                    Current Logo
+                                    {{ __('Current Logo') }}
                                 </label>
 
                                 <img src="{{ asset('storage/'.$current_logo) }}"
@@ -96,14 +96,14 @@
                             <button type="button"
                                     wire:click="removeLogo"
                                     class="btn btn-sm btn-outline-danger">
-                                Remove Logo
+                                {{ __('Remove Logo') }}
                             </button>
                         @endif
 
                         @if ($logo && $logo->isPreviewable())
                             <div class="mt-3">
                                 <label class="form-label d-block">
-                                    Preview
+                                    {{ __('Preview') }}
                                 </label>
 
                                 <img src="{{ $logo->temporaryUrl() }}"
@@ -119,8 +119,8 @@
                 <div class="mt-4 text-end">
                     <button class="btn btn-primary"
                             wire:loading.attr="disabled">
-                        <span wire:loading.remove>Save Changes</span>
-                        <span wire:loading>Saving...</span>
+                        <span wire:loading.remove>{{ __('Save Changes') }}</span>
+                        <span wire:loading>{{ __('Saving...') }}</span>
                     </button>
                 </div>
 

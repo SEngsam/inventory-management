@@ -77,3 +77,47 @@ it('defines every message key used in the code in both locales', function () {
 
     expect($missing)->toBe([]);
 });
+
+it('leaves no untranslated English text in the views', function () {
+    $ignored = ['Sana Mousa', 'Tapeli'];
+    $untranslated = [];
+
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(resource_path('views')));
+
+    foreach ($files as $file) {
+        $path = $file->getPathname();
+
+        if (! str_ends_with($path, '.blade.php') || str_contains($path, '/exports/')) {
+            continue;
+        }
+
+        $source = file_get_contents($path);
+
+        foreach (['/\{\{[^}]*\?\?\s*\'([A-Z][^\']*)\'/', '/\{\{[^}]*\?\s*\'([A-Z][^\']*)\'\s*:/'] as $pattern) {
+            preg_match_all($pattern, $source, $matches);
+            foreach ($matches[1] as $literal) {
+                $untranslated[] = basename($path).": '{$literal}' in an expression";
+            }
+        }
+
+        $markup = preg_replace([
+            '/<script\b.*?<\/script>/s', '/<style\b.*?<\/style>/s', '/\{\{--.*?--\}\}/s', '/<!--.*?-->/s',
+            '/@php\b.*?@endphp/s', '/\{\{.*?\}\}/s', '/\{!!.*?!!\}/s', '/@\w+(\s*\((?:[^()]|\([^()]*\))*\))?/',
+        ], ' ', $source);
+
+        preg_match_all('/>([^<>]*)</', $markup, $texts);
+        preg_match_all('/\b(?:placeholder|title|aria-label|alt|wire:confirm)="([^"]*)"/', $markup, $attributes);
+
+        foreach ([...$texts[1], ...$attributes[1]] as $text) {
+            $text = trim(preg_replace('/\s+/', ' ', $text));
+
+            $isFormatExample = str_contains($text, '{');
+
+            if (preg_match('/[A-Za-z]{2,}/', $text) && ! $isFormatExample && ! str_starts_with($text, '&') && ! in_array($text, $ignored, true)) {
+                $untranslated[] = basename($path).": {$text}";
+            }
+        }
+    }
+
+    expect(array_values(array_unique($untranslated)))->toBe([]);
+});
