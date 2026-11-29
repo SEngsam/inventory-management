@@ -94,7 +94,7 @@ class DemoSeeder extends Seeder
             Artisan::call('permissions:sync');
             $this->createUsers();
             $this->createCatalog($stock);
-            $customers = Customer::factory()->count(40)->create();
+            $customers = Customer::factory()->count(25)->create();
         });
 
         $suppliers = Supplier::all();
@@ -103,6 +103,10 @@ class DemoSeeder extends Seeder
             $date = $start->copy()->addDays($day);
 
             $this->travelTo($date->copy()->setTime(9, 30), fn () => $this->restock($purchases, $suppliers, $day));
+
+            if (fake()->boolean(15)) {
+                $this->travelTo($date->copy()->setTime(10, 0), fn () => $customers->push(Customer::factory()->create()));
+            }
 
             foreach (range(1, $this->salesOn($date)) as $index) {
                 $this->travelTo($date->copy()->setTime(10 + $index, fake()->numberBetween(0, 59)),

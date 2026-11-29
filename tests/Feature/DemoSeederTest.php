@@ -18,7 +18,7 @@ beforeEach(function () {
 
 it('creates a catalog with months of activity', function () {
     expect(Product::count())->toBeGreaterThan(20)
-        ->and(Customer::count())->toBe(40)
+        ->and(Customer::count())->toBeGreaterThanOrEqual(25)
         ->and(Sale::count())->toBeGreaterThan(40)
         ->and(Purchase::count())->toBeGreaterThan(0)
         ->and(Invoice::count())->toBeGreaterThan(0)
