@@ -6,6 +6,11 @@ use App\Services\SaleReturnService;
 use App\Services\SaleService;
 use App\Services\SettingsService;
 
+function renderCompanyBrand(): string
+{
+    return view('partials.company-brand')->render();
+}
+
 beforeEach(function () {
     actingAsAdmin();
     app(SettingsService::class)->setMany([
@@ -58,4 +63,28 @@ it('translates the sale page and its dates into Arabic', function () {
         ->assertSee(__('Sale Reference', locale: 'ar'))
         ->assertSee(__('Completed', locale: 'ar'))
         ->assertSee('أغسطس');
+});
+
+describe('brand on documents', function () {
+    it('shows the full default logo when no company branding is set', function () {
+        app(SettingsService::class)->forget('company.name');
+
+        expect(renderCompanyBrand())
+            ->toContain(asset('images/brand/logo.png'))
+            ->not->toContain(asset('images/brand/icon.png'));
+    });
+
+    it('shows the default icon next to the company name when no logo is uploaded', function () {
+        expect(renderCompanyBrand())
+            ->toContain(asset('images/brand/icon.png'))
+            ->toContain('Northwind Retail');
+    });
+
+    it('prefers the uploaded company logo', function () {
+        app(SettingsService::class)->set('company.logo', 'branding/company-logo.png');
+
+        expect(renderCompanyBrand())
+            ->toContain(asset('storage/branding/company-logo.png'))
+            ->not->toContain(asset('images/brand/'));
+    });
 });
