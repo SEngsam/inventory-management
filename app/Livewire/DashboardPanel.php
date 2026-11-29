@@ -7,7 +7,9 @@ use App\Models\Invoice;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\SaleItem;
+use App\Models\SaleReturn;
 use App\Models\SaleReturnItem;
+use App\Services\DashboardMetrics;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
@@ -31,7 +33,17 @@ class DashboardPanel extends Component
 
     public $recentReturns;
 
-    public function mount()
+    public int $lowStockCount = 0;
+
+    public int $newCustomers = 0;
+
+    /** @var array{sales: ?float, returns: ?float} */
+    public array $changes = ['sales' => null, 'returns' => null];
+
+    /** @var array{sales: list<float>, returns: list<float>, units: list<int>, customers: list<int>} */
+    public array $sparklines = ['sales' => [], 'returns' => [], 'units' => [], 'customers' => []];
+
+    public function mount(DashboardMetrics $metrics)
     {
 
         $this->productCount = Product::count();
@@ -40,19 +52,12 @@ class DashboardPanel extends Component
         $this->salesTotal = (float) SaleItem::whereHas('sale', fn ($query) => $query->where('status', Sale::STATUS_COMPLETED))->sum('total');
         $this->returnsTotal = SaleReturnItem::sum('total');
 
-        $this->monthlySales = Sale::with('items')
-            ->where('status', Sale::STATUS_COMPLETED)
-            ->whereYear('sale_date', now()->year)
-            ->get()
-            ->groupBy(function ($sale) {
-                return $sale->sale_date->format('m');
-            })
-            ->map(function ($sales) {
-                return $sales->flatMap->items->sum(function ($item) {
-                    return $item->unit_price * $item->quantity;
-                });
-            })
-            ->toArray();
+        $this->monthlySales = $metrics->monthlySales();
+        $this->lowStockCount = $metrics->lowStockProducts();
+        $this->newCustomers = $metrics->newCustomers();
+        $this->changes = $metrics->changes();
+        $this->sparklines = $metrics->sparklines();
+
         $this->topSellingProducts = DB::table('sale_items')
             ->join('products', 'products.id', '=', 'sale_items.product_id')
             ->join('sales', 'sales.id', '=', 'sale_items.sale_id')
@@ -70,7 +75,7 @@ class DashboardPanel extends Component
             ->take(10)
             ->get();
 
-        $this->recentReturns = \App\Models\SaleReturn::with('customer')
+        $this->recentReturns = SaleReturn::with('customer')
             ->latest('return_date')
             ->take(10)
             ->get();

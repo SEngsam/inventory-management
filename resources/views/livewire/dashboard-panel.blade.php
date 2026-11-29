@@ -21,14 +21,13 @@
                             <div class="d-flex align-items-baseline mb-2">
                                 <div class="fs-22 mb-0 me-2 fw-semibold text-black">{{ $productCount }}</div>
                                 <div class="me-auto">
-                                    <span class="text-primary d-inline-flex align-items-center">
-                                        15%
-                                        <i data-feather="trending-up" class="ms-1"
-                                            style="height: 22px; width: 22px;"></i>
-                                    </span>
+                                    <a href="{{ route('products.list') }}"
+                                        class="{{ $lowStockCount > 0 ? 'text-danger' : 'text-success' }} fs-13">
+                                        {{ __(':count low on stock', ['count' => $lowStockCount]) }}
+                                    </a>
                                 </div>
                             </div>
-                            <div id="website-visitors" class="apex-charts"></div>
+                            <div id="spark-units" class="apex-charts" wire:ignore></div>
                         </div>
                     </div>
                 </div>
@@ -43,14 +42,12 @@
                             <div class="d-flex align-items-baseline mb-2">
                                 <div class="fs-22 mb-0 me-2 fw-semibold text-black">{{ $customerCount }}</div>
                                 <div class="me-auto">
-                                    <span class="text-danger d-inline-flex align-items-center">
-                                        10%
-                                        <i data-feather="trending-down" class="ms-1"
-                                            style="height: 22px; width: 22px;"></i>
+                                    <span class="text-primary fs-13">
+                                        {{ __('+:count in :days days', ['count' => $newCustomers, 'days' => \App\Services\DashboardMetrics::TREND_DAYS]) }}
                                     </span>
                                 </div>
                             </div>
-                            <div id="conversion-visitors" class="apex-charts"></div>
+                            <div id="spark-customers" class="apex-charts" wire:ignore></div>
                         </div>
                     </div>
                 </div>
@@ -66,14 +63,10 @@
                                 <div class="fs-22 mb-0 me-2 fw-semibold text-black">${{ number_format($salesTotal, 2) }}
                                 </div>
                                 <div class="me-auto">
-                                    <span class="text-success d-inline-flex align-items-center">
-                                        25%
-                                        <i data-feather="trending-up" class="ms-1"
-                                            style="height: 22px; width: 22px;"></i>
-                                    </span>
+                                    @include('livewire.partials.trend', ['change' => $changes['sales'], 'upIsGood' => true])
                                 </div>
                             </div>
-                            <div id="session-visitors" class="apex-charts"></div>
+                            <div id="spark-sales" class="apex-charts" wire:ignore></div>
                         </div>
                     </div>
                 </div>
@@ -89,14 +82,10 @@
                                 <div class="fs-22 mb-0 me-2 fw-semibold text-black">
                                     ${{ number_format($returnsTotal, 2) }}</div>
                                 <div class="me-auto">
-                                    <span class="text-success d-inline-flex align-items-center">
-                                        4%
-                                        <i data-feather="trending-up" class="ms-1"
-                                            style="height: 22px; width: 22px;"></i>
-                                    </span>
+                                    @include('livewire.partials.trend', ['change' => $changes['returns'], 'upIsGood' => false])
                                 </div>
                             </div>
-                            <div id="active-users" class="apex-charts"></div>
+                            <div id="spark-returns" class="apex-charts" wire:ignore></div>
                         </div>
                     </div>
                 </div>
@@ -119,7 +108,7 @@
                 </div>
 
                 <div class="card-body">
-                    <div id="monthly-sales" class="apex-charts"></div>
+                    <div id="monthly-sales" class="apex-charts" wire:ignore></div>
                 </div>
 
             </div>
@@ -274,32 +263,17 @@
                     </div>
                 </div>
 
-            </div </div>
+            </div>
+        </div>
         </div>
     </div>
     @push('script')
-        @php
-            $formattedMonthlySales = array_map(
-                fn($v) => (float) number_format($v, 2, '.', ''),
-                array_values($monthlySales),
-            );
-        @endphp
-
-
-
         <script>
-            window.salesChartData = {
-                labels: @json(array_map(fn($m) => date('m/01/' . now()->year, strtotime(now()->year . "-$m-01")), array_keys($monthlySales))),
-                values: @json(array_values($monthlySales))
-            };
-
-            const monthlySalesData = @json(array_values($formattedMonthlySales));
-            console.log(monthlySalesData);
-            const monthlySalesLabels = @json(array_map(function ($month) {
-                    return date('m/01/Y', strtotime("2025-$month-01"));
-                }, array_keys($monthlySales)));
+            window.dashboardData = {{ \Illuminate\Support\Js::from([
+                'monthlySales' => $monthlySales,
+                'sparklines' => $sparklines,
+                'labels' => ['revenue' => __('Revenue')],
+            ]) }};
         </script>
-
-        <script src="https://apexcharts.com/samples/assets/stock-prices.js"></script>
-        @vite(['resources/js/pages/analytics-dashboard.init.js'])
+        @vite(['resources/js/dashboard.js'])
     @endpush

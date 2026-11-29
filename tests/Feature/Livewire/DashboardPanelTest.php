@@ -46,6 +46,6 @@ it('counts only completed sales in totals and top sellers', function () {
 
     Livewire::test(DashboardPanel::class)
         ->assertSet('salesTotal', 20.0)
-        ->assertSet('monthlySales', [now()->format('m') => 20])
+        ->assertSet('monthlySales.values.5', 20.0)
         ->assertSet('topSellingProducts', [['name' => 'Completed Product', 'quantity' => 2]]);
 });
