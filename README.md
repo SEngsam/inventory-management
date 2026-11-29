@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/images/brand/logo-light.png">
+    <img src="public/images/brand/logo.png" alt="Inventory System" width="420">
+  </picture>
+</p>
+
 # Inventory Management
 
 [![CI](https://github.com/SEngsam/inventory-management/actions/workflows/ci.yml/badge.svg)](https://github.com/SEngsam/inventory-management/actions/workflows/ci.yml)
