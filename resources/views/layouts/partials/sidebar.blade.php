@@ -7,18 +7,18 @@
             <div class="logo-box">
                 <a href="{{ route('dashboard') }}" class="logo logo-light">
                     <span class="logo-sm">
-                        <img src="/images/logo-sm.png" alt="" height="22">
+                        <img src="/images/logo-sm.png" alt="{{ config('app.name') }}" height="28">
                     </span>
                     <span class="logo-lg">
-                        <img src="/images/logo-light.png" alt="" height="24">
+                        <img src="/images/logo-light.png" alt="{{ config('app.name') }}" height="30">
                     </span>
                 </a>
                 <a href="{{ route('dashboard') }}" class="logo logo-dark">
                     <span class="logo-sm">
-                        <img src="/images/logo-sm.png" alt="" height="22">
+                        <img src="/images/logo-sm.png" alt="{{ config('app.name') }}" height="28">
                     </span>
                     <span class="logo-lg">
-                        <img src="/images/logo-dark.png" alt="" height="24">
+                        <img src="/images/logo-dark.png" alt="{{ config('app.name') }}" height="30">
                     </span>
                 </a>
             </div>

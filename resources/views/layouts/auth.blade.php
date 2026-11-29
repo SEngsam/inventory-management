@@ -19,7 +19,7 @@
                         <div class="mb-0 border-0 p-md-5 p-lg-0 p-4">
                             <div class="mb-4 p-0">
                                 <a href="{{ route('dashboard') }}" class="auth-logo">
-                                    <img src="/images/logo-dark.png" alt="{{ config('app.name') }}" class="mx-auto" height="28" />
+                                    <img src="/images/logo-dark.png" alt="{{ config('app.name') }}" class="mx-auto" height="36" />
                                 </a>
                             </div>
 
