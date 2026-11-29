@@ -83,7 +83,7 @@ Route::middleware(['auth', 'access.control'])->group(function () {
         Route::get('/currencies', ManageCurrencies::class)
             ->name('currencies');
         Route::get('/invoices', ManageInvoiceSettings::class)
-            ->name('settings.invoices');
+            ->name('invoices');
     });
 
     /*
