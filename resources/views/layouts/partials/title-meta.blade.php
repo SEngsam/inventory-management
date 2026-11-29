@@ -5,5 +5,6 @@
 <meta name="author" content="Sana Mousa"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-<!-- App favicon -->
-<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
