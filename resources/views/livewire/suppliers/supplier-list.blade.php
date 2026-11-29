@@ -1,13 +1,13 @@
 <div>
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
         <div class="flex-grow-1">
-            <h4 class="fs-18 fw-semibold m-0">Suppliers List</h4>
+            <h4 class="fs-18 fw-semibold m-0">{{ __('Suppliers List') }}</h4>
         </div>
 
         <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
-                <li class="breadcrumb-item"><a href="javascript: void(0);"> Suppliers</a></li>
-                <li class="breadcrumb-item active">SupplierS List</li>
+                <li class="breadcrumb-item"><a href="javascript: void(0);"> {{ __('Suppliers') }}</a></li>
+                <li class="breadcrumb-item active">{{ __('Suppliers List') }}</li>
             </ol>
         </div>
     </div>
@@ -22,7 +22,7 @@
                                 {{ session('message') }}
                             </div>
                             <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                                aria-label="Close"></button>
+                                aria-label="{{ __('Close') }}"></button>
                         </div>
                     </div>
                 </div>
@@ -30,14 +30,14 @@
 
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="card-title mb-0">Suppliers</h5>
+                    <h5 class="card-title mb-0">{{ __('Suppliers') }}</h5>
                     <div>
                         <a href="{{ route('suppliers.create') }}" class="btn btn-primary me-2">
-                            <i class="mdi mdi-plus"></i> Add
+                            <i class="mdi mdi-plus"></i> {{ __('Add') }}
                         </a>
                         <button class="btn btn-danger" wire:click="deleteSelected"
                             @if (count($selectedSuppliers) == 0) disabled @endif>
-                            <i class="mdi mdi-trash-can"></i> Delete
+                            <i class="mdi mdi-trash-can"></i> {{ __('Delete') }}
                         </button>
                     </div>
                 </div>
@@ -48,11 +48,11 @@
                             <thead>
                                 <tr>
                                     <th><input type="checkbox" wire:model.live="selectAll"></th>
-                                    <th>Name</th>
-                                    <th>Company</th>
-                                    <th>Phone</th>
-                                    <th>Email</th>
-                                    <th>Actions</th>
+                                    <th>{{ __('Name') }}</th>
+                                    <th>{{ __('Company') }}</th>
+                                    <th>{{ __('Phone') }}</th>
+                                    <th>{{ __('Email') }}</th>
+                                    <th>{{ __('Actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -72,7 +72,7 @@
                                                     class="mdi mdi-pencil text-muted fs-18 rounded-2 border p-1 me-1"></i>
                                             </a>
                                             <button wire:click="delete({{ $supplier->id }})"
-                                                onclick="confirm('Are you sure?') || event.stopImmediatePropagation()"
+                                                onclick="confirm(@js(__('Are you sure?'))) || event.stopImmediatePropagation()"
                                                 class="btn btn-sm btn-outline-danger">
                                                 <i class="mdi mdi-delete"></i>
                                             </button>
@@ -80,7 +80,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" class="text-center text-muted">No suppliers found.</td>
+                                        <td colspan="6" class="text-center text-muted">{{ __('No suppliers found.') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>

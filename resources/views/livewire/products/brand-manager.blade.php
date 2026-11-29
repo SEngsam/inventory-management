@@ -1,13 +1,13 @@
 <div>
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
         <div class="flex-grow-1">
-            <h4 class="fs-18 fw-semibold m-0">Category</h4>
+            <h4 class="fs-18 fw-semibold m-0">{{ __('Category') }}</h4>
         </div>
 
         <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
-                <li class="breadcrumb-item"><a href="javascript: void(0);">Products</a></li>
-                <li class="breadcrumb-item active">Category</li>
+                <li class="breadcrumb-item"><a href="javascript: void(0);">{{ __('Products') }}</a></li>
+                <li class="breadcrumb-item active">{{ __('Category') }}</li>
             </ol>
         </div>
     </div>
@@ -23,7 +23,7 @@
                                 {{ session('message') }}
                             </div>
                             <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                                aria-label="Close"></button>
+                                aria-label="{{ __('Close') }}"></button>
                         </div>
                     </div>
                 </div>
@@ -31,14 +31,14 @@
 
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="card-title mb-0">Brands List</h5>
+                    <h5 class="card-title mb-0">{{ __('Brands List') }}</h5>
                     <div>
                         <button class="btn btn-primary me-2" onclick="showBrandModal()">
-                            <i class="mdi mdi-plus"></i> Add
+                            <i class="mdi mdi-plus"></i> {{ __('Add') }}
                         </button>
                         <button class="btn btn-danger" wire:click="deleteSelected"
                             @if (count($selectedBrands) == 0) disabled @endif>
-                            <i class="mdi mdi-trash-can"></i> Delete
+                            <i class="mdi mdi-trash-can"></i> {{ __('Delete') }}
                         </button>
                     </div>
                 </div>
@@ -49,10 +49,10 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Image</th>
-                                    <th>Name</th>
-                                    <th>Description</th>
-                                    <th>Actions</th>
+                                    <th>{{ __('Image') }}</th>
+                                    <th>{{ __('Name') }}</th>
+                                    <th>{{ __('Description') }}</th>
+                                    <th>{{ __('Actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -67,7 +67,7 @@
                                                 <img src="{{ asset('storage/' . $brand->image) }}" width="40"
                                                     height="40" class="rounded-circle" />
                                             @else
-                                                <span class="text-muted">No image</span>
+                                                <span class="text-muted">{{ __('No image') }}</span>
                                             @endif
                                         </td>
                                         <td>{{ $brand->name }}</td>
@@ -81,7 +81,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center text-muted">No brands found.</td>
+                                        <td colspan="5" class="text-center text-muted">{{ __('No brands found.') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -96,27 +96,27 @@
                     <div class="modal-content">
                         <form wire:submit.prevent="save">
                             <div class="modal-header">
-                                <h5 class="modal-title">{{ $isEdit ? 'Edit Brand' : 'Add Brand' }}</h5>
+                                <h5 class="modal-title">{{ $isEdit ? __('Edit Brand') : __('Add Brand') }}</h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                     wire:click="resetForm"></button>
                             </div>
                             <div class="modal-body">
                                 <div class="mb-3">
-                                    <label>Name</label>
+                                    <label>{{ __('Name') }}</label>
                                     <input type="text" wire:model.defer="name" class="form-control" />
                                     @error('name')
                                         <small class="text-danger">{{ $message }}</small>
                                     @enderror
                                 </div>
                                 <div class="mb-3">
-                                    <label>Description</label>
+                                    <label>{{ __('Description') }}</label>
                                     <textarea wire:model.defer="description" class="form-control" rows="3"></textarea>
                                     @error('description')
                                         <small class="text-danger">{{ $message }}</small>
                                     @enderror
                                 </div>
                                 <div class="mb-3">
-                                    <label>Image</label>
+                                    <label>{{ __('Image') }}</label>
                                     <input type="file" wire:model="newImage" class="form-control" />
                                     @error('newImage')
                                         <small class="text-danger">{{ $message }}</small>
@@ -124,12 +124,12 @@
 
                                     @if ($newImage && $newImage->isPreviewable())
                                         <div class="mt-2">
-                                            <span>Preview:</span><br>
+                                            <span>{{ __('Preview:') }}</span><br>
                                             <img src="{{ $newImage->temporaryUrl() }}" class="rounded" width="100">
                                         </div>
                                     @elseif ($image)
                                         <div class="mt-2">
-                                            <span>Current Image:</span><br>
+                                            <span>{{ __('Current Image:') }}</span><br>
                                             <img src="{{ asset('storage/' . $image) }}" class="rounded" width="100">
                                         </div>
                                     @endif
@@ -137,9 +137,9 @@
                             </div>
                             <div class="modal-footer">
                                 <button type="button" wire:click="resetForm" class="btn btn-secondary"
-                                    data-bs-dismiss="modal">Cancel</button>
+                                    data-bs-dismiss="modal">{{ __('Cancel') }}</button>
                                 <button type="submit" class="btn btn-primary">
-                                    {{ $isEdit ? 'Update' : 'Save' }}
+                                    {{ $isEdit ? __('Update') : __('Save') }}
                                 </button>
                             </div>
                         </form>

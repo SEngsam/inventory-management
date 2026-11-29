@@ -1,12 +1,12 @@
 <div>
     <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
         <div class="flex-grow-1">
-            <h4 class="fs-18 fw-semibold m-0">Users List</h4>
+            <h4 class="fs-18 fw-semibold m-0">{{ __('Users List') }}</h4>
         </div>
         <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
-                <li class="breadcrumb-item"><a href="javascript: void(0);">Users</a></li>
-                <li class="breadcrumb-item active">Users List</li>
+                <li class="breadcrumb-item"><a href="javascript: void(0);">{{ __('Users') }}</a></li>
+                <li class="breadcrumb-item active">{{ __('Users List') }}</li>
             </ol>
         </div>
     </div>
@@ -20,7 +20,7 @@
                         {{ session('message') }}
                     </div>
                     <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
-                        aria-label="Close"></button>
+                        aria-label="{{ __('Close') }}"></button>
                 </div>
             </div>
         </div>
@@ -28,16 +28,16 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="card-title mb-0">Users</h5>
+            <h5 class="card-title mb-0">{{ __('Users') }}</h5>
 
             <div>
                 <button class="btn btn-primary me-2" wire:click="openCreate">
-                    <i class="mdi mdi-plus"></i> Add
+                    <i class="mdi mdi-plus"></i> {{ __('Add') }}
                 </button>
 
                 <button class="btn btn-danger" wire:click="deleteSelected"
                     @if (count($selectedUsers) == 0) disabled @endif>
-                    <i class="mdi mdi-trash-can"></i> Delete
+                    <i class="mdi mdi-trash-can"></i> {{ __('Delete') }}
                 </button>
             </div>
         </div>
@@ -46,7 +46,7 @@
 
             <div class="row mb-3">
                 <div class="col-md-4">
-                    <input type="text" class="form-control" placeholder="Search name/email..."
+                    <input type="text" class="form-control" placeholder="{{ __('Search name/email...') }}"
                         wire:model.live="search">
                 </div>
             </div>
@@ -56,10 +56,10 @@
                     <thead>
                         <tr>
                             <th><input type="checkbox" wire:model.live="selectAll"></th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Role</th>
-                            <th style="width: 120px;">Actions</th>
+                            <th>{{ __('Name') }}</th>
+                            <th>{{ __('Email') }}</th>
+                            <th>{{ __('Role') }}</th>
+                            <th style="width: 120px;">{{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -80,7 +80,7 @@
 
                                     @can('delete', $u)
                                         <button wire:click="delete({{ $u->id }})"
-                                            onclick="confirm('Are you sure?') || event.stopImmediatePropagation()"
+                                            onclick="confirm(@js(__('Are you sure?'))) || event.stopImmediatePropagation()"
                                             class="btn btn-sm btn-outline-danger">
                                             <i class="mdi mdi-delete"></i>
                                         </button>
@@ -89,7 +89,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center text-muted">No users found.</td>
+                                <td colspan="5" class="text-center text-muted">{{ __('No users found.') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -110,9 +110,9 @@
 
                 <div class="modal-header">
                     <h5 class="modal-title">
-                        {{ $isEdit ? 'Edit User' : 'Add User' }}
+                        {{ $isEdit ? __('Edit User') : __('Add User') }}
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"
                         wire:click="resetForm"></button>
                 </div>
 
@@ -120,27 +120,27 @@
                     <form wire:submit.prevent="save">
 
                         <div class="mb-3">
-                            <label class="form-label">Name</label>
+                            <label class="form-label">{{ __('Name') }}</label>
                             <input wire:model.defer="name" type="text" class="form-control">
                             @error('name') <small class="text-danger">{{ $message }}</small> @enderror
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Email</label>
+                            <label class="form-label">{{ __('Email') }}</label>
                             <input wire:model.defer="email" type="email" class="form-control">
                             @error('email') <small class="text-danger">{{ $message }}</small> @enderror
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Password {{ $isEdit ? '(optional)' : '' }}</label>
+                            <label class="form-label">{{ __('Password') }} {{ $isEdit ? '(optional)' : '' }}</label>
                             <input wire:model.defer="password" type="password" class="form-control">
                             @error('password') <small class="text-danger">{{ $message }}</small> @enderror
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Role</label>
+                            <label class="form-label">{{ __('Role') }}</label>
                             <select wire:model.defer="role" class="form-select">
-                                <option value="">Select role</option>
+                                <option value="">{{ __('Select role') }}</option>
                                 @foreach($roles as $r)
                                     <option value="{{ $r }}">{{ $r }}</option>
                                 @endforeach
@@ -150,9 +150,9 @@
 
                         <div class="d-flex justify-content-end gap-2">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
-                                wire:click="resetForm">Cancel</button>
+                                wire:click="resetForm">{{ __('Cancel') }}</button>
                             <button type="submit" class="btn btn-success">
-                                {{ $isEdit ? 'Update' : 'Save' }}
+                                {{ $isEdit ? __('Update') : __('Save') }}
                             </button>
                         </div>
 

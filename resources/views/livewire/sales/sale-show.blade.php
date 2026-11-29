@@ -19,15 +19,11 @@
                 <div class="card-body">
                     <div class="panel-body">
                         <div class="clearfix">
-                            <div class="float-start d-flex justify-content-center align-items-center">
-                                <img src="{{ asset('assets/images/logo-sm.png') }}" class="me-2" alt="logo"
-                                    height="24">
-                                <h4 class="mb-0 caption fw-semibold fs-18">Tapeli</h4>
-                            </div>
+                            @include('partials.company-brand')
                             <div class="float-end text-end">
                                 <h4 class="fs-18">
-                                    Invoice #{{ $sale->reference_no ?? 'N/A' }}<br>
-                                    <strong class="fs-15 fw-normal">Invoice Number</strong>
+                                    <bdi>{{ $sale->reference_no }}</bdi><br>
+                                    <strong class="fs-15 fw-normal">{{ __('Sale Reference') }}</strong>
                                 </h4>
                             </div>
                         </div>
@@ -36,23 +32,18 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="float-start mt-3">
-                                    <address>
-                                        <strong>{{ config('app.company_name', 'Your Company Name') }}</strong><br>
-                                        {{ config('app.company_address', 'Company Address') }}<br>
-                                        {{ config('app.company_city', 'City, Country') }}<br>
-                                        <abbr title="Phone">P:</abbr> {{ config('app.company_phone', '000-000-0000') }}
-                                    </address>
+                                    @include('partials.company-address')
                                 </div>
                                 <div class="float-end mt-3 text-end">
-                                    <p class="mb-0"><strong>Invoice Date:</strong>
-                                        {{ \Carbon\Carbon::parse($sale->sale_date)->format('F d, Y') }}</p>
-                                    <p class="mt-2 mb-0"><strong>Status:</strong>
+                                    <p class="mb-0"><strong>{{ __('Sale Date:') }}</strong>
+                                        {{ \Carbon\Carbon::parse($sale->sale_date)->translatedFormat('d F Y') }}</p>
+                                    <p class="mt-2 mb-0"><strong>{{ __('Status:') }}</strong>
                                         <span
-                                            class="badge bg-{{ $sale->status == 'pending' ? 'warning' : ($sale->status == 'paid' ? 'success' : 'secondary') }}">
-                                            {{ ucfirst($sale->status) }}
+                                            class="badge bg-{{ match ($sale->status) { 'completed' => 'success', 'cancelled' => 'secondary', default => 'warning' } }}">
+                                            {{ __(ucfirst($sale->status)) }}
                                         </span>
                                     </p>
-                                    <p class="mt-2 mb-0"><strong>Order ID:</strong> #{{ $sale->id }}</p>
+                                    <p class="mt-2 mb-0"><strong>{{ __('Order ID:') }}</strong> #{{ $sale->id }}</p>
                                 </div>
                             </div>
                         </div>
@@ -65,11 +56,11 @@
                                         <thead class="rounded-2">
                                             <tr>
                                                 <th>#</th>
-                                                <th>Product</th>
-                                                <th>Description</th>
-                                                <th>Quantity</th>
-                                                <th>Unit Price</th>
-                                                <th>Total</th>
+                                                <th>{{ __('Product') }}</th>
+                                                <th>{{ __('Description') }}</th>
+                                                <th>{{ __('Quantity') }}</th>
+                                                <th>{{ __('Unit Price') }}</th>
+                                                <th>{{ __('Total') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -91,53 +82,11 @@
                                                         <tbody>
                                                             <tr>
                                                                 <td>
-                                                                    <p class="mb-0">Subtotal:</p>
-                                                                </td>
-                                                                <td>
-                                                                    <p class="mb-0 fw-medium fs-15">
-                                                                        ${{ number_format($sale->items->sum(fn($i) => $i->quantity * $i->unit_price), 2) }}
-                                                                    </p>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>
-                                                                    <p class="mb-0">Discount:</p>
-                                                                </td>
-                                                                <td>
-                                                                    <p class="mb-0 fw-medium fs-15">
-                                                                        ${{ number_format($sale->discount ?? 0, 2) }}
-                                                                    </p>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>
-                                                                    <p class="mb-0">VAT <span
-                                                                            class="text-danger">({{ $sale->vat_percentage ?? 0 }}%)</span>:
-                                                                    </p>
-                                                                </td>
-                                                                <td>
-                                                                    <p class="mb-0 fw-medium fs-15">
-                                                                        ${{ number_format($sale->vat_amount ?? 0, 2) }}
-                                                                    </p>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>
-                                                                    <p class="mb-0">Amount Due:</p>
-                                                                </td>
-                                                                <td>
-                                                                    <p class="mb-0 fw-medium fs-15">
-                                                                        ${{ number_format($sale->due_amount ?? 0, 2) }}
-                                                                    </p>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>
-                                                                    <p class="mb-0 fs-14">Grand Total:</p>
+                                                                    <p class="mb-0 fs-14">{{ __('Total:') }}</p>
                                                                 </td>
                                                                 <td>
                                                                     <p class="mb-0 fw-medium fs-16 text-success">
-                                                                        ${{ number_format($sale->total_amount, 2) }}
+                                                                        ${{ number_format($sale->items->sum(fn ($item) => $item->quantity * $item->unit_price), 2) }}
                                                                     </p>
                                                                 </td>
                                                             </tr>
@@ -155,9 +104,9 @@
                         <div class="d-print-none">
                             <div class="float-end">
                                 <a href="javascript:window.print()" class="btn btn-dark border-0">
-                                    <i class="mdi mdi-printer me-1"></i> Print
+                                    <i class="mdi mdi-printer me-1"></i> {{ __('Print') }}
                                 </a>
-                                <a href="{{ route('sales.index') }}" class="btn btn-primary">Back to List</a>
+                                <a href="{{ route('sales.index') }}" class="btn btn-primary">{{ __('Back to List') }}</a>
                             </div>
                             <div class="clearfix"></div>
                         </div>
