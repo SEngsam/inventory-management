@@ -16,7 +16,8 @@
 *.woff2 binary
 
 resources/scss/** linguist-vendored
-resources/js/** linguist-vendored
+resources/js/app.js linguist-vendored
+resources/js/pages/** linguist-vendored
 resources/fonts/** linguist-vendored
 public/build/** linguist-generated
 package-lock.json linguist-generated

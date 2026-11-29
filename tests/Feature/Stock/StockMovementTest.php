@@ -3,7 +3,9 @@
 use App\Models\StockMovement;
 
 it('cannot be updated', function () {
-    StockMovement::factory()->create()->update(['quantity' => 10]);
+    $movement = StockMovement::factory()->create();
+
+    $movement->update(['quantity' => $movement->quantity + 1]);
 })->throws(LogicException::class, 'immutable');
 
 it('cannot be deleted', function () {

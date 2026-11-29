@@ -3,8 +3,8 @@
 use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\ConcurrencyTestCase;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)
@@ -14,8 +14,7 @@ pest()->extend(TestCase::class)
 pest()->extend(TestCase::class)
     ->in('Unit');
 
-pest()->extend(TestCase::class)
-    ->use(DatabaseTruncation::class)
+pest()->extend(ConcurrencyTestCase::class)
     ->in('Concurrency');
 
 expect()->extend('toHaveStock', function (int $expected) {

@@ -21,12 +21,6 @@ function startConcurrentSale(Product $product, int $quantity, int $holdMilliseco
     return $process;
 }
 
-beforeEach(function () {
-    if (! in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
-        $this->markTestSkipped('Row locking needs MySQL or MariaDB; SQLite ignores FOR UPDATE.');
-    }
-});
-
 it('makes a second sale of the last unit wait for the first and then refuses it', function () {
     $product = Product::factory()->withStock(1)->create();
     $other = startConcurrentSale($product, 1, holdMilliseconds: 1500);

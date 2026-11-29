@@ -8,7 +8,7 @@ export default defineConfig({
                 'resources/scss/icons.scss',
                 'resources/scss/app.scss',
                 'resources/js/app.js',
-                'resources/js/pages/analytics-dashboard.init.js',
+                'resources/js/dashboard.js',
             ],
             refresh: true,
         }),
