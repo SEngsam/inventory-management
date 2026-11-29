@@ -1,39 +1,40 @@
 <?php
 
-use App\Livewire\Customers\CustomerForm;
+use App\Http\Controllers\LocaleController;
 // Livewire Components
-use App\Livewire\Customers\CustomerList;
+use App\Livewire\Customers\CustomerForm;
 // Users
+use App\Livewire\Customers\CustomerList;
 use App\Livewire\DashboardPanel;
-use App\Livewire\Invoices\CreateInvoice;
 // Settings
-use App\Livewire\Invoices\InvoiceList;
+use App\Livewire\Invoices\CreateInvoice;
 // Products
+use App\Livewire\Invoices\InvoiceList;
 use App\Livewire\Invoices\InvoiceShow;
 use App\Livewire\Products\BrandManager;
 use App\Livewire\Products\CategoryManager;
 use App\Livewire\Products\ProductForm;
-use App\Livewire\Products\ProductList;
 // Purchases
+use App\Livewire\Products\ProductList;
 use App\Livewire\Products\UnitManager;
 use App\Livewire\Purchases\PurchaseForm;
-use App\Livewire\Purchases\PurchaseList;
 // Sales
+use App\Livewire\Purchases\PurchaseList;
 use App\Livewire\Purchases\PurchaseShow;
 use App\Livewire\Sales\ReturnForm;
-use App\Livewire\Sales\ReturnList;
 // Sale Returns
+use App\Livewire\Sales\ReturnList;
 use App\Livewire\Sales\ReturnShow;
 use App\Livewire\Sales\SaleForm;
-use App\Livewire\Sales\SaleList;
 // Suppliers
+use App\Livewire\Sales\SaleList;
 use App\Livewire\Sales\SaleShow;
-use App\Livewire\Settings\ManageCompanyBranding;
 // Customers
+use App\Livewire\Settings\ManageCompanyBranding;
 use App\Livewire\Settings\ManageCurrencies;
 use App\Livewire\Settings\ManageInvoiceSettings;
-use App\Livewire\Stock\StockMovementList;
 // Invoices
+use App\Livewire\Stock\StockMovementList;
 use App\Livewire\Suppliers\SupplierForm;
 use App\Livewire\Suppliers\SupplierList;
 use App\Livewire\Users\RoleManager;
@@ -47,6 +48,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 require __DIR__.'/auth.php';
+
+Route::post('/locale', LocaleController::class)->name('locale.update');
 
 /*
 |--------------------------------------------------------------------------
