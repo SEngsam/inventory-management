@@ -1,0 +1,6 @@
+// rtlcss mirrors positions and spacing but not transforms, so the closed
+// menu arrow still points right. :where() keeps this rule weaker than the
+// theme's "rotate down when open" rules.
+:where([dir="rtl"]) .menu-arrow {
+    transform: rotate(180deg);
+}

@@ -45,3 +45,24 @@ it('lets users without any permission change their language', function () {
 
     expect($user->fresh()->locale)->toBe('ar');
 });
+
+it('renders right to left for Arabic and left to right otherwise', function () {
+    $user = actingAsAdmin();
+
+    $this->get(route('dashboard'))->assertSee('dir="ltr"', false);
+
+    $user->update(['locale' => 'ar']);
+
+    $this->get(route('dashboard'))->assertSee('dir="rtl"', false);
+    $this->get('/missing-page')->assertNotFound()->assertSee('dir="rtl"', false);
+});
+
+it('offers every available language in the top bar', function () {
+    actingAsAdmin();
+
+    $response = $this->get(route('dashboard'))->assertSee(route('locale.update'), false);
+
+    foreach (config('app.available_locales') as $code => $label) {
+        $response->assertSee('value="'.$code.'"', false)->assertSee($label);
+    }
+});

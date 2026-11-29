@@ -18,6 +18,26 @@
                 </li>
 
                 <li class="dropdown notification-list topbar-dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                       aria-haspopup="true" aria-expanded="false" aria-label="{{ __('Language') }}">
+                        <i data-feather="globe" class="noti-icon"></i>
+                        <span class="ms-1 d-none d-md-inline">{{ config('app.available_locales')[app()->getLocale()] ?? '' }}</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        @foreach (config('app.available_locales') as $code => $label)
+                            <form method="POST" action="{{ route('locale.update') }}">
+                                @csrf
+                                <input type="hidden" name="locale" value="{{ $code }}">
+                                <button type="submit" lang="{{ $code }}"
+                                    class="dropdown-item notify-item {{ app()->getLocale() === $code ? 'active' : '' }}">
+                                    {{ $label }}
+                                </button>
+                            </form>
+                        @endforeach
+                    </div>
+                </li>
+
+                <li class="dropdown notification-list topbar-dropdown">
                     <a class="nav-link dropdown-toggle nav-user me-0" data-bs-toggle="dropdown" href="#" role="button"
                        aria-haspopup="false" aria-expanded="false">
                         <i data-feather="user" class="noti-icon"></i>

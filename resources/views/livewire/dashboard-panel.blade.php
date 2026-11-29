@@ -43,7 +43,8 @@
                                 <div class="fs-22 mb-0 me-2 fw-semibold text-black">{{ $customerCount }}</div>
                                 <div class="me-auto">
                                     <span class="text-primary fs-13">
-                                        {{ __('+:count in :days days', ['count' => $newCustomers, 'days' => \App\Services\DashboardMetrics::TREND_DAYS]) }}
+                                        <bdi dir="ltr">+{{ $newCustomers }}</bdi>
+                                        {{ __('new in :days days', ['days' => \App\Services\DashboardMetrics::TREND_DAYS]) }}
                                     </span>
                                 </div>
                             </div>

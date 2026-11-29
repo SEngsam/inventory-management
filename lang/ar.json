@@ -1,5 +1,4 @@
 {
-    "+:count in :days days": "+:count خلال :days يومًا",
     ":count low on stock": ":count منخفضة المخزون",
     "A new verification link has been sent to your email address.": "تم إرسال رابط تحقق جديد إلى بريدك الإلكتروني.",
     "Access denied": "تم رفض الوصول",
@@ -24,9 +23,11 @@
     "Forgot password?": "نسيت كلمة المرور؟",
     "in stock: :count": "المتوفر: :count",
     "Invoice settings": "إعدادات الفواتير",
+    "Language": "اللغة",
     "Log in": "تسجيل الدخول",
     "Log out": "تسجيل الخروج",
     "Name": "الاسم",
+    "new in :days days": "جدد خلال :days يومًا",
     "New password": "كلمة المرور الجديدة",
     "No earlier data": "لا توجد بيانات سابقة",
     "No stock movements yet.": "لا توجد حركات مخزون بعد.",
