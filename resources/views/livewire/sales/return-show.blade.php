@@ -18,13 +18,10 @@
                 <div class="card-body">
                     <div class="panel-body">
                         <div class="clearfix">
-                            <div class="float-start d-flex align-items-center">
-                                <img src="{{ asset('assets/images/logo-sm.png') }}" class="me-2" alt="{{ __('logo') }}" height="24">
-                                <h4 class="mb-0 caption fw-semibold fs-18">Tapeli</h4>
-                            </div>
+                            @include('partials.company-brand')
                             <div class="float-end text-end">
                                 <h4 class="fs-18">
-                                    {{ __('Return #') }}{{ $return->reference_no }}<br>
+                                    <bdi>{{ $return->reference_no }}</bdi><br>
                                     <strong class="fs-15 fw-normal">{{ __('Return Number') }}</strong>
                                 </h4>
                             </div>
@@ -34,16 +31,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="float-start mt-3">
-                                    <address>
-                                        <strong>{{ config('app.company_name', 'Your Company Name') }}</strong><br>
-                                        {{ config('app.company_address', 'Company Address') }}<br>
-                                        {{ config('app.company_city', 'City, Country') }}<br>
-                                        <abbr title="{{ __('Phone') }}">P:</abbr> {{ config('app.company_phone', '000-000-0000') }}
-                                    </address>
+                                    @include('partials.company-address')
                                 </div>
                                 <div class="float-end mt-3 text-end">
-                                    <p class="mb-0"><strong>{{ __('Return Date:') }}</strong> {{ \Carbon\Carbon::parse($return->return_date)->format('F d, Y') }}</p>
-                                    <p class="mt-2 mb-0"><strong>{{ __('Original Invoice:') }}</strong> #{{ $return->sale->reference_no ?? '-' }}</p>
+                                    <p class="mb-0"><strong>{{ __('Return Date:') }}</strong> {{ \Carbon\Carbon::parse($return->return_date)->translatedFormat('d F Y') }}</p>
+                                    <p class="mt-2 mb-0"><strong>{{ __('Original Sale:') }}</strong> <bdi>{{ $return->sale->reference_no ?? '-' }}</bdi></p>
                                     <p class="mt-2 mb-0"><strong>{{ __('Customer:') }}</strong> {{ $return->sale->customer->name ?? __('N/A') }}</p>
                                 </div>
                             </div>

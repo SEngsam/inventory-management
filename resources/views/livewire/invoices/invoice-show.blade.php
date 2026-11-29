@@ -29,15 +29,11 @@
                     <div class="panel-body">
 
                         <div class="clearfix">
-                            <div class="float-start d-flex justify-content-center">
-                                <img src="{{ asset('assets/images/logo-sm.png') }}" class="me-2" alt="{{ __('logo') }}"
-                                    height="24">
-                                <h4 class="mb-0 caption fw-semibold fs-18">Tapeli</h4>
-                            </div>
+                            @include('partials.company-brand')
 
                             <div class="float-end text-end">
                                 <h4 class="fs-18 mb-1">
-                                    {{ __('Invoice #') }}{{ $invoice->invoice_number }}
+                                    <bdi>{{ $invoice->invoice_number }}</bdi>
                                 </h4>
                                 <div class="text-muted">{{ __('Invoice Number') }}</div>
                             </div>
