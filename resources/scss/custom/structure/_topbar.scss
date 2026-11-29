@@ -139,6 +139,15 @@
     }
 }
 
+.topbar-brand {
+    display: none;
+}
+
+body[data-sidebar="hidden"] .topbar-brand {
+    display: flex;
+    align-items: center;
+}
+
 .page-title-main {
     margin: 0;
     line-height: 70px;
