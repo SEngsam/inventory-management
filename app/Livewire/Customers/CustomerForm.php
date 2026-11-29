@@ -40,6 +40,7 @@ class CustomerForm extends Component
 
     public function save()
     {
+        $this->authorize(...$this->customer ? ['update', $this->customer] : ['create', Customer::class]);
 
         $validated = $this->validate([
             'name' => 'required|string|max:255',

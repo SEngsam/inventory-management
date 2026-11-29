@@ -37,10 +37,11 @@ class DashboardPanel extends Component
         $this->productCount = Product::count();
         $this->invoiceCount = Invoice::count();
         $this->customerCount = Customer::count();
-        $this->salesTotal = SaleItem::sum('total');
+        $this->salesTotal = (float) SaleItem::whereHas('sale', fn ($query) => $query->where('status', Sale::STATUS_COMPLETED))->sum('total');
         $this->returnsTotal = SaleReturnItem::sum('total');
 
         $this->monthlySales = Sale::with('items')
+            ->where('status', Sale::STATUS_COMPLETED)
             ->whereYear('sale_date', now()->year)
             ->get()
             ->groupBy(function ($sale) {
@@ -52,19 +53,17 @@ class DashboardPanel extends Component
                 });
             })
             ->toArray();
-        $this->topSellingProducts = SaleItem::select('product_id', DB::raw('SUM(quantity) as total_quantity'))
-            ->groupBy('product_id')
-            ->orderByDesc('total_quantity')
-            ->with('product')
-            ->take(7)
+        $this->topSellingProducts = DB::table('sale_items')
+            ->join('products', 'products.id', '=', 'sale_items.product_id')
+            ->join('sales', 'sales.id', '=', 'sale_items.sale_id')
+            ->where('sales.status', Sale::STATUS_COMPLETED)
+            ->selectRaw('products.name, SUM(sale_items.quantity) as quantity')
+            ->groupBy('sale_items.product_id', 'products.name')
+            ->orderByDesc('quantity')
+            ->limit(7)
             ->get()
-            ->map(function ($item) {
-                return [
-                    'name' => $item->product->name ?? 'N/A',
-                    'quantity' => $item->total_quantity,
-                ];
-            })
-            ->toArray();
+            ->map(fn ($row) => ['name' => $row->name, 'quantity' => (int) $row->quantity])
+            ->all();
 
         $this->recentSales = Sale::with('customer')
             ->latest('sale_date')

@@ -99,6 +99,7 @@ class ProductForm extends Component
 
     public function save(StockService $stock)
     {
+        $this->authorize(...$this->productId ? ['update', Product::findOrFail($this->productId)] : ['create', Product::class]);
 
         $this->validate();
 

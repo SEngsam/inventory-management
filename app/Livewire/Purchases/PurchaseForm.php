@@ -38,7 +38,7 @@ class PurchaseForm extends Component
         $this->products = Product::all();
 
         if ($purchaseId) {
-            $purchase = Purchase::with('items')->findOrFail($purchaseId);
+            $purchase = Purchase::with('items')->findOrFail((int) $purchaseId);
             $this->purchaseId = $purchase->id;
             $this->fill($purchase->only('supplier_id', 'purchase_date', 'reference_no', 'status', 'notes'));
             $this->items = $purchase->items->map(function ($item) {
@@ -68,6 +68,8 @@ class PurchaseForm extends Component
 
     public function save(PurchaseService $purchases)
     {
+        $this->authorize(...$this->purchaseId ? ['update', Purchase::findOrFail($this->purchaseId)] : ['create', Purchase::class]);
+
         $this->validate([
             'supplier_id' => 'required|exists:suppliers,id',
             'purchase_date' => 'required|date',

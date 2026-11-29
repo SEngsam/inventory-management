@@ -39,6 +39,7 @@ class BrandManager extends Component
 
     public function save()
     {
+        $this->authorize(...$this->brand_id ? ['update', Brand::findOrFail($this->brand_id)] : ['create', Brand::class]);
 
         $isUpdating = (bool) $this->brand_id;
 
@@ -81,8 +82,8 @@ class BrandManager extends Component
 
     public function edit($id)
     {
-
         $brand = Brand::findOrFail($id);
+        $this->authorize('update', $brand);
 
         $this->brand_id = $brand->id;
         $this->name = $brand->name;
@@ -95,9 +96,9 @@ class BrandManager extends Component
 
     public function deleteSelected()
     {
-
         if (count($this->selectedBrands) > 0) {
             $brands = Brand::whereIn('id', $this->selectedBrands)->get();
+            $brands->each(fn (Brand $brand) => $this->authorize('delete', $brand));
 
             foreach ($brands as $brand) {
                 if ($brand->image && Storage::disk('public')->exists($brand->image)) {

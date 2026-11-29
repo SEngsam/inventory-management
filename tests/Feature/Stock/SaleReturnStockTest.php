@@ -30,6 +30,10 @@ function recordReturn(Sale $sale, array $quantities): SaleReturn
     ], $quantities);
 }
 
+beforeEach(function () {
+    actingAsAdmin();
+});
+
 it('restores stock with a return movement', function () {
     $product = Product::factory()->withStock(10)->create();
     $sale = completedSale($product, 4);

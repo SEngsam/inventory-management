@@ -7,6 +7,7 @@ use App\Livewire\Sales\SaleList;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\StockMovement;
+use App\Models\User;
 use App\Services\SaleReturnService;
 use App\Services\SaleService;
 use Illuminate\Validation\ValidationException;
@@ -36,6 +37,7 @@ function returnOne(Sale $sale, Product $product): void
 }
 
 beforeEach(function () {
+    actingAsAdmin();
     $this->sales = app(SaleService::class);
 });
 
@@ -188,4 +190,37 @@ it('shows why a delete was refused on the sale list', function () {
         ->assertSee(__('messages.sale.has_returns'));
 
     $this->assertModelExists($sale);
+});
+
+describe('sale list', function () {
+    it('shows how many items each sale has', function () {
+        $product = Product::factory()->withStock(10)->create();
+        $other = Product::factory()->withStock(10)->create();
+        $this->sales->save(saleData(overrides: ['reference_no' => 'SL-COUNT']), [saleLine($product, 1), saleLine($other, 2)]);
+
+        Livewire::test(SaleList::class)
+            ->assertViewHas('sales', fn ($sales) => $sales->firstWhere('reference_no', 'SL-COUNT')->items_count === 2);
+    });
+
+    it('deletes a sale and returns its stock', function () {
+        $product = Product::factory()->withStock(10)->create();
+        $sale = $this->sales->save(saleData(), [saleLine($product, 3)]);
+
+        Livewire::test(SaleList::class)
+            ->assertSeeHtml("delete({$sale->id})")
+            ->call('delete', $sale->id)
+            ->assertSee(__('messages.sale.deleted'));
+
+        expect($product)->toHaveStock(10);
+        $this->assertModelMissing($sale);
+    });
+
+    it('hides the delete button without the delete permission', function () {
+        $sale = Sale::factory()->create();
+        $user = User::factory()->create();
+        $user->givePermissionTo('sales.index');
+        $this->actingAs($user);
+
+        Livewire::test(SaleList::class)->assertDontSeeHtml("delete({$sale->id})");
+    });
 });

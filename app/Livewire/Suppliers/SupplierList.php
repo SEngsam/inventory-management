@@ -40,7 +40,9 @@ class SupplierList extends Component
     {
 
         if (! empty($this->selectedSuppliers)) {
-            Supplier::whereIn('id', $this->selectedSuppliers)->delete();
+            $suppliers = Supplier::whereIn('id', $this->selectedSuppliers)->get();
+            $suppliers->each(fn (Supplier $supplier) => $this->authorize('delete', $supplier));
+            Supplier::whereKey($suppliers->modelKeys())->delete();
 
             session()->flash('message', __('messages.supplier.bulk_deleted'));
             $this->selectedSuppliers = [];
@@ -54,6 +56,7 @@ class SupplierList extends Component
 
         $supplier = Supplier::find($supplierId);
         if ($supplier) {
+            $this->authorize('delete', $supplier);
             $supplier->delete();
             session()->flash('message', __('messages.supplier.deleted'));
         }

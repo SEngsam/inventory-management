@@ -17,7 +17,9 @@ class SaleList extends Component
     public function delete(SaleService $sales, $id)
     {
         try {
-            $sales->delete(Sale::findOrFail($id));
+            $sale = Sale::findOrFail($id);
+            $this->authorize('delete', $sale);
+            $sales->delete($sale);
         } catch (ValidationException $e) {
             session()->flash('error', collect($e->errors())->flatten()->first());
 
@@ -31,7 +33,8 @@ class SaleList extends Component
     public function render()
     {
         return view('livewire.sales.sale-list', [
-            'sales' => Sale::with('customer', 'items')
+            'sales' => Sale::with('customer')
+                ->withCount('items')
                 ->latest()
                 ->paginate(10),
         ]);

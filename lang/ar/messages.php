@@ -6,6 +6,13 @@ return [
         'insufficient_detail' => 'المخزون غير كافٍ للمنتج :product. المتوفر: :available، المطلوب: :requested.',
     ],
 
+    'low_stock' => [
+        'subject' => '{1} مخزون منخفض: :count منتج|[2,*] مخزون منخفض: :count منتجات',
+        'intro' => 'هذه المنتجات وصلت إلى حد المخزون المنخفض أو أقل:',
+        'line' => ':product (:sku): المتبقي :quantity، الحد :threshold',
+        'action' => 'فتح المنتجات',
+    ],
+
     'items' => [
         'required' => 'يجب إضافة عنصر واحد على الأقل.',
         'select_product' => 'يرجى اختيار منتج واحد على الأقل.',

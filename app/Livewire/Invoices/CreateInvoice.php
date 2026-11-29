@@ -3,6 +3,7 @@
 namespace App\Livewire\Invoices;
 
 use App\Models\Customer;
+use App\Models\Invoice;
 use App\Models\Product;
 use App\Services\InvoiceService;
 use Illuminate\Validation\ValidationException;
@@ -53,6 +54,8 @@ class CreateInvoice extends Component
 
     public function createInvoice()
     {
+        $this->authorize('create', Invoice::class);
+
         $this->validate();
 
         $customer = Customer::findOrFail($this->selectedCustomer);

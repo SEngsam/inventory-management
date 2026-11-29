@@ -4,10 +4,6 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Notification;
 
-beforeEach(function () {
-    $this->withoutVite();
-});
-
 it('renders the guest pages', function (string $route, array $parameters = []) {
     $this->get(route($route, $parameters))->assertOk();
 })->with([

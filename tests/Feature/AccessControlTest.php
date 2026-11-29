@@ -23,10 +23,6 @@ function urlFor(RoutingRoute $route): string
     return route($route->getName(), array_fill_keys($route->parameterNames(), 1));
 }
 
-beforeEach(function () {
-    $this->withoutVite();
-});
-
 it('protects every application page', function () {
     $routes = protectedRoutes();
 

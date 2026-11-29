@@ -5,6 +5,10 @@ use App\Livewire\Customers\CustomerList;
 use App\Models\Customer;
 use Livewire\Livewire;
 
+beforeEach(function () {
+    actingAsAdmin();
+});
+
 it('creates a customer', function () {
     Livewire::test(CustomerForm::class)
         ->set('name', 'Lina Haddad')

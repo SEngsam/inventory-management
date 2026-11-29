@@ -10,6 +10,10 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
+beforeEach(function () {
+    actingAsAdmin();
+});
+
 describe('categories', function () {
     it('creates and edits a category', function () {
         Livewire::test(CategoryManager::class)

@@ -8,7 +8,6 @@ use App\Services\StockService;
 use Livewire\Livewire;
 
 it('is available to admins', function () {
-    $this->withoutVite();
     actingAsAdmin();
 
     $this->get(route('stock-movements.index'))

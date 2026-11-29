@@ -39,6 +39,7 @@ class ProductList extends Component
         }
 
         $products = Product::whereIn('id', $this->selectedProducts)->get();
+        $products->each(fn (Product $product) => $this->authorize('delete', $product));
 
         foreach ($products as $product) {
             if ($product->image && Storage::disk('public')->exists($product->image)) {

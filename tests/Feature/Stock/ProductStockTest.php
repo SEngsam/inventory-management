@@ -6,6 +6,10 @@ use App\Models\Category;
 use App\Models\Product;
 use Livewire\Livewire;
 
+beforeEach(function () {
+    actingAsAdmin();
+});
+
 describe('product form', function () {
     it('records the opening stock of a new product', function () {
         Livewire::test(ProductForm::class)

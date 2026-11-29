@@ -72,15 +72,19 @@
                                 <td>{{ $u->email }}</td>
                                 <td>{{ $u->getRoleNames()->first() ?? '-' }}</td>
                                 <td>
-                                    <a href="javascript:void(0);" wire:click="edit({{ $u->id }})">
-                                        <i class="mdi mdi-pencil text-muted fs-18 rounded-2 border p-1 me-1"></i>
-                                    </a>
+                                    @can('update', $u)
+                                        <a href="javascript:void(0);" wire:click="edit({{ $u->id }})">
+                                            <i class="mdi mdi-pencil text-muted fs-18 rounded-2 border p-1 me-1"></i>
+                                        </a>
+                                    @endcan
 
-                                    <button wire:click="delete({{ $u->id }})"
-                                        onclick="confirm('Are you sure?') || event.stopImmediatePropagation()"
-                                        class="btn btn-sm btn-outline-danger">
-                                        <i class="mdi mdi-delete"></i>
-                                    </button>
+                                    @can('delete', $u)
+                                        <button wire:click="delete({{ $u->id }})"
+                                            onclick="confirm('Are you sure?') || event.stopImmediatePropagation()"
+                                            class="btn btn-sm btn-outline-danger">
+                                            <i class="mdi mdi-delete"></i>
+                                        </button>
+                                    @endcan
                                 </td>
                             </tr>
                         @empty
