@@ -31,7 +31,7 @@ class ManageCompanyBranding extends Component
 
     public function mount(SettingsService $settings): void
     {
-        $this->company_name = $settings->get('company.name', 'Inventory Management System');
+        $this->company_name = $settings->get('company.name', config('app.name'));
         $this->legal_name = $settings->get('company.legal_name');
         $this->tax_number = $settings->get('company.tax_number');
         $this->email = $settings->get('company.email');
