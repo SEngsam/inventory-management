@@ -32,11 +32,15 @@ An inventory and sales back office built with Laravel and Livewire. It tracks pr
 - **Low-stock alerts**: an email when a product crosses its threshold, plus a daily digest.
 - **Roles and permissions**: route permissions and per-action policies (create, edit, delete), managed from the UI.
 - **Dashboard**: sales and returns totals, monthly sales, top sellers, recent activity.
-- **English and Arabic** messages and validation.
+- **English and Arabic**: the full interface in both languages with a right-to-left layout for Arabic, switched per user from the top bar.
 
 | Stock movements | Products |
 |---|---|
 | ![Stock movements](docs/screenshots/stock-movements.png) | ![Products](docs/screenshots/products.png) |
+
+**Arabic (right-to-left)**
+
+![Dashboard in Arabic](docs/screenshots/dashboard-ar.png)
 
 ## Tech stack
 
