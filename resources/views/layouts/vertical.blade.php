@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ text_direction() }}">
 <head>
-    @include('layouts.partials/title-meta', ['title' => $title??"Invenotry App"])
+    @include('layouts.partials/title-meta', ['title' => $title ?? null])
     @yield('css')
     @include('layouts.partials/head-css')
     @livewireStyles

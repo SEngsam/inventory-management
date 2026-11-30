@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-# Inventory Management
+# Inventory System
 
 [![CI](https://github.com/SEngsam/inventory-management/actions/workflows/ci.yml/badge.svg)](https://github.com/SEngsam/inventory-management/actions/workflows/ci.yml)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
