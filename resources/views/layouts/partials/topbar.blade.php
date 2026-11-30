@@ -8,6 +8,11 @@
                         <i data-feather="menu" class="noti-icon"></i>
                     </button>
                 </li>
+                <li class="topbar-brand">
+                    <a href="{{ route('dashboard') }}" class="nav-link">
+                        <img src="{{ asset('images/brand/icon.png') }}" alt="{{ config('app.name') }}" height="30">
+                    </a>
+                </li>
             </ul>
             <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center">
 

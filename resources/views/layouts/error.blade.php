@@ -16,7 +16,7 @@
                     <div class="text-center">
                         <div class="mb-5 text-center">
                             <a href="{{ url('/') }}" class="auth-logo">
-                                <img src="/images/logo-dark.png" alt="{{ config('app.name') }}" class="mx-auto" height="28" />
+                                <img src="{{ asset('images/brand/logo.png') }}" alt="{{ config('app.name') }}" class="mx-auto" height="36" />
                             </a>
                         </div>
 
